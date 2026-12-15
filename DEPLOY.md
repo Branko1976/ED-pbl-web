@@ -114,3 +114,9 @@ The case video is bundled in the app at `public/video/cardiac-arrest-4.mp4`
 (compressed to ~26 MB), and each "▶ Watch scene" button plays it from that
 step's scene. To use a different copy instead (YouTube, Google Drive or another
 `.mp4` URL), set `NEXT_PUBLIC_VIDEO_URL` in Vercel and redeploy.
+
+## Case PDF
+
+`public/case/` holds the "Matters of the heart" case scenario PDF and, for each
+step taken from it, a copy with that step's passage highlighted. The "📄 Read in
+case PDF" button on those steps opens the highlighted copy.

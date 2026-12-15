@@ -10,6 +10,7 @@ import {
 import type { SessionData, CaseStep, CaseMeta, Language, Message, AiScoreResult, TutorReview } from "@/lib/types";
 import { CHARACTER_LABELS, CHARACTER_COLORS, STEPS_ORDER } from "@/lib/types";
 import VideoButton from "@/components/VideoButton";
+import PdfButton from "@/components/PdfButton";
 
 // ── Shared tiny components ────────────────────────────────────────────────────
 
@@ -506,6 +507,7 @@ function InterviewScreen({ session, setSession, steps, languages, onRestart }: {
             {currentStep.label}
           </p>
           <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+            <PdfButton stepKey={currentStep.key} className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)] hover:bg-[var(--color-paper-card)]" />
             {typeof currentStep.clipStart === "number" && (
 <VideoButton start={currentStep.clipStart} className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)] hover:bg-[var(--color-paper-card)]" />
             )}

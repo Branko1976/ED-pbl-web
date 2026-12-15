@@ -15,6 +15,7 @@ import {
 } from "@/lib/room-client";
 import { CHARACTER_LABELS, CHARACTER_COLORS } from "@/lib/types";
 import VideoButton from "@/components/VideoButton";
+import PdfButton, { hasCasePdf } from "@/components/PdfButton";
 import type { RoomStudentProgress, RoomChatMessage, CaseStep, CaseMeta, Language } from "@/lib/types";
 
 type Stage = "checking" | "gate" | "join" | "interview" | "complete";
@@ -292,6 +293,11 @@ export default function RoomPage({ params }: { params: Promise<{ code: string }>
         <main className="flex-1 flex flex-col p-6 gap-4 overflow-y-auto max-w-3xl mx-auto w-full">
           <div className="rounded-xl p-4" style={{ background: "var(--color-paper-card)", border: "1px solid var(--color-line)" }}>
             <p className="text-sm leading-relaxed">{step?.settingNote}</p>
+            {step && hasCasePdf(step.key) && (
+              <div className="mt-2">
+                <PdfButton stepKey={step.key} className="text-xs px-2.5 py-1.5 rounded-md border" />
+              </div>
+            )}
             {typeof step?.clipStart === "number" && (
               <div className="mt-2">
                 <VideoButton start={step.clipStart} className="text-xs px-2.5 py-1.5 rounded-md border" />
