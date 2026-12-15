@@ -13,7 +13,8 @@ import {
   saveLocalRoomIdentity,
   loadLocalRoomIdentity,
 } from "@/lib/room-client";
-import { CHARACTER_LABELS, CHARACTER_COLORS, formatClipTime } from "@/lib/types";
+import { CHARACTER_LABELS, CHARACTER_COLORS } from "@/lib/types";
+import VideoButton from "@/components/VideoButton";
 import type { RoomStudentProgress, RoomChatMessage, CaseStep, CaseMeta, Language } from "@/lib/types";
 
 type Stage = "checking" | "gate" | "join" | "interview" | "complete";
@@ -292,9 +293,9 @@ export default function RoomPage({ params }: { params: Promise<{ code: string }>
           <div className="rounded-xl p-4" style={{ background: "var(--color-paper-card)", border: "1px solid var(--color-line)" }}>
             <p className="text-sm leading-relaxed">{step?.settingNote}</p>
             {typeof step?.clipStart === "number" && (
-              <p className="mt-2 text-xs" style={{ color: "var(--color-sage)" }}>
-                🎬 Matching scene in the class video at {formatClipTime(step.clipStart)}
-              </p>
+              <div className="mt-2">
+                <VideoButton start={step.clipStart} className="text-xs px-2.5 py-1.5 rounded-md border" />
+              </div>
             )}
           </div>
 

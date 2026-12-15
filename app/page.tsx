@@ -8,7 +8,8 @@ import {
   savePassword, getPassword,
 } from "@/lib/client";
 import type { SessionData, CaseStep, CaseMeta, Language, Message, AiScoreResult, TutorReview } from "@/lib/types";
-import { CHARACTER_LABELS, CHARACTER_COLORS, STEPS_ORDER, formatClipTime } from "@/lib/types";
+import { CHARACTER_LABELS, CHARACTER_COLORS, STEPS_ORDER } from "@/lib/types";
+import VideoButton from "@/components/VideoButton";
 
 // ── Shared tiny components ────────────────────────────────────────────────────
 
@@ -506,10 +507,7 @@ function InterviewScreen({ session, setSession, steps, languages, onRestart }: {
           </p>
           <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
             {typeof currentStep.clipStart === "number" && (
-              <span className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)]"
-                title="Matching scene in the cardiac arrest video shown in class">
-                🎬 Video {formatClipTime(currentStep.clipStart)}
-              </span>
+<VideoButton start={currentStep.clipStart} className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)] hover:bg-[var(--color-paper-card)]" />
             )}
             <Btn onClick={getFeedback} variant="ghost" disabled={gettingFeedback} className="text-xs px-2.5 py-1.5">
               {gettingFeedback ? "Thinking…" : "★ Get my AI feedback"}
