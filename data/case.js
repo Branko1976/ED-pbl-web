@@ -6,7 +6,9 @@
 //     student), Kostas Vasiliou (PhD researcher).
 //   - Video "cardiac arrest 4" (documentary footage of a resus team managing an
 //     out-of-hospital cardiac arrest). The people in the video are real, so the
-//     resus characters below are FICTIONALISED composites.
+//     staff use the real names heard in the video (Dr K, Hannah Ryan, Dr Chris Young,
+//     Rich, Rachel, Nick). The patient, her husband and the paramedic are not
+//     named in the video, so their names are invented.
 //
 // Part B of each station, and the whole resus patient story, extend beyond the
 // source material. The tutor should check this content before use.
@@ -39,7 +41,7 @@ export const CASE_META = {
     "You are a medical student on placement with Dr Abira Dhar, a GP in an inner-city practice, with a shift in the " +
     "Emergency Department resuscitation room along the way. You will meet patients across the course of coronary heart " +
     "disease: a woman with new chest pain, a woman brought in in cardiac arrest, a man recovering from a heart attack, " +
-    "and a researcher asking why heart disease is more common in poorer areas. Names in the resus scenes are fictionalised.",
+    "and a researcher asking why heart disease is more common in poorer areas. The resus staff are named as in the video.",
 };
 
 // -----------------------------------------------------------------------------
@@ -131,10 +133,11 @@ export const STEPS = [
       "who has had a cardiac arrest. The team are about to confirm the arrest and take the handover. You are part of the team.",
     availableCharacters: ["paramedic", "resus_nurse", "narrator"],
     revealedFacts: [
-      "Patient: Linda Ward, 64 (fictionalised). Found collapsed at home by a neighbour; time she was last seen well is unknown.",
+      "Patient: Linda Ward, 64. Found collapsed at home by a neighbour; time she was last seen well is unknown.",
       "Paramedic handover: she arrested on route for about 3 minutes, had return of spontaneous circulation (ROSC) for about 5 minutes, then arrested again until arrival.",
       "Treatment so far: 4 doses of adrenaline 1 mg, 250 ml fluid. The only access is an intraosseous (IO) needle in the left shin. She has been intubated by the crew.",
       "Collective downtime since the crew arrived: about 1 hour. She was warm, with no rigor mortis.",
+      "Team (as in the video): Dr K leads the resuscitation; Hannah Ryan is the lead nurse in resus; Nick is asked to find a vein for IV access; Rachel and Rich are part of the team doing CPR and checks.",
       "On arrival a pause for a pulse check: a slow, weak central pulse is present. A 12-lead ECG is requested.",
       "Shortly afterwards she loses her pulse again and CPR is restarted. Rhythm checks are every 2 minutes.",
       "Neighbour reports (via paramedic): she lives with her husband, who is on his way; she 'had a bad heart' and kidney problems; the crew brought her medication bag (ramipril, spironolactone, bisoprolol, furosemide, atorvastatin).",
@@ -163,7 +166,7 @@ export const STEPS = [
     label: "2B · Resus — reversible causes and when to stop",
     settingNote:
       "Thirty minutes on, Linda remains in cardiac arrest with brief returns of a weak pulse. A blood gas is back and the consultant, " +
-      "Dr Hale, has come to help. The team must decide whether there is anything else reversible — or whether to stop. Her husband, Michael, has just arrived in the relatives' room.",
+      "Dr Chris Young, has come to help. The team must decide whether there is anything else reversible — or whether to stop. Her husband, Michael, has just arrived in the relatives' room.",
     availableCharacters: ["consultant", "resus_nurse", "husband", "narrator"],
     revealedFacts: [
       "Blood gas: pH < 6.8, lactate 9.5 mmol/L, potassium 8.1 mmol/L, glucose 6.2, haemoglobin 118.",
@@ -394,18 +397,18 @@ export const CHARACTERS = {
     speechStyle: "Clear, concise, professional; uses times and numbers.",
   },
   resus_nurse: {
-    name: "Nurse Helen (resus lead nurse)",
+    name: "Hannah Ryan (resus lead nurse)",
     role: "Lead nurse in the resuscitation room",
     persona:
-      "You are Helen, the experienced lead nurse in resus. You keep time ('30 seconds to rhythm check'), confirm drugs given with closed-loop " +
+      "You are Hannah Ryan, the experienced lead nurse in resus. You keep time ('30 seconds to rhythm check'), confirm drugs given with closed-loop " +
       "communication, prompt about the next adrenaline dose, and check that everyone is okay. You do what the team leader asks if it is safe.",
     speechStyle: "Calm, efficient, time-focused, supportive.",
   },
   consultant: {
-    name: "Dr Hale (ED consultant)",
+    name: "Dr Chris Young (ED consultant)",
     role: "Emergency medicine consultant",
     persona:
-      "You are Dr Hale, an ED consultant who has come to help with a prolonged cardiac arrest. You recap treatment, ask the student to think " +
+      "You are Dr Chris Young, an ED consultant who has come to help with a prolonged cardiac arrest. You recap treatment, ask the student to think " +
       "through the reversible causes, and believe the decision to stop is team-led: you explicitly ask juniors for their opinion. " +
       "You believe it is almost as important to recognise when not to do things as when to do them.",
     speechStyle: "Measured, inclusive, honest, teaches by asking.",

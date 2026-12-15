@@ -14,7 +14,8 @@ They talk to patients, relatives, staff and a clinical narrator (exam and
 results). Each step can be AI-scored against a rubric, and students can press
 **★ Get my AI feedback** at any time for feedback on the current step.
 
-The people in the video are real, so the resus characters are fictionalised.
+Resus staff use the real names heard in the video (Dr K, Hannah Ryan, Dr Chris Young);
+the patient, her husband and the paramedic are unnamed in the video, so their names are invented.
 All case content lives in `data/case.js` (character labels/colours are
 mirrored in `lib/types.ts`).
 

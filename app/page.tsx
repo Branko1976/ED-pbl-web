@@ -222,7 +222,6 @@ function StartScreen({ meta, existing, onStart, onResume }: {
           <p className="text-[var(--color-ink-soft)] text-lg">{meta.subtitle}</p>
           <p className="text-sm text-[var(--color-ink-soft)] mt-4">
             Based on the &ldquo;Matters of the heart&rdquo; case scenario and the cardiac arrest video shown in class.
-            Names of the people in the video have been changed.
           </p>
         </div>
 
