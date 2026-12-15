@@ -1,16 +1,22 @@
-# Every Second Counts — ED PBL Web App
+# Matters of the Heart — Cardiovascular PBL Web App
 
-A browser-based PBL simulator set in an emergency department, inspired by the
-documentary clip "Emergency Cases: Barnsley Hospital | Casualty 24-7: Every
-Second Counts" (https://www.youtube.com/watch?v=R-ruUjE_s20). Students watch
-the clip, then work through six patient stations. In each station they talk
-to the patient, a relative/friend/paramedic, and a clinical narrator (exam and
-results). Part A of each station follows the clip; Part B continues beyond
-where the clip ends. Each step can be AI-scored against a rubric, and students
-can press **★ Get my AI feedback** at any time for feedback on the current step.
+A browser-based PBL simulator for Module 2.01 "Matters of the heart", built
+from the case-scenario PDF and the "cardiac arrest" resus video shown in class.
+Students act as a medical student on placement with Dr Abira Dhar (GP) and
+work through four stations, each in two parts:
 
-Patient names and details are fictionalised. All case content lives in
-`data/case.js` (character labels/colours are mirrored in `lib/types.ts`).
+1. Ngozi Achebe: chest pain she calls "heartburn" (angina), plus consent for a student blood test
+2. Resus: an out-of-hospital cardiac arrest (from the video): handover, ALS, reversible causes, stopping, breaking bad news
+3. Jack Matthews: after his heart attack (depression, smoking, poverty, heart failure exam, cardiac rehab)
+4. Kostas Vasiliou: research on CHD and poverty (study designs, ethics), then a debrief on Starling's law
+
+They talk to patients, relatives, staff and a clinical narrator (exam and
+results). Each step can be AI-scored against a rubric, and students can press
+**★ Get my AI feedback** at any time for feedback on the current step.
+
+The people in the video are real, so the resus characters are fictionalised.
+All case content lives in `data/case.js` (character labels/colours are
+mirrored in `lib/types.ts`).
 
 Built with Next.js (App Router). **The Groq API key lives only in a
 server-side environment variable (`GROQ_API_KEY`)** — read inside the API

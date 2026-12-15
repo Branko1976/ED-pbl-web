@@ -38,7 +38,7 @@ export function buildRoleplaySystemPrompt(
     `CURRENT SCENE / STEP: ${step.label}`,
     step.settingNote,
     ``,
-    `FACTS YOU MAY DRAW ON (everything known about THIS patient up to and including this step — reveal naturally in character, not all at once; you know nothing about other patients in the department):`,
+    `FACTS YOU MAY DRAW ON (everything known about THIS patient up to and including this step — reveal naturally in character, not all at once; you know nothing about the other stations in this case):`,
     ...facts.map((f: string) => `- ${f}`),
     ``,
     `LANGUAGE: Respond ONLY in ${languageLabel}. Use natural, fluent, conversationally appropriate ${languageLabel} for this character — not a stiff translation. Names and clinical terms may stay as-is.`,

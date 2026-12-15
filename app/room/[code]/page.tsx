@@ -13,7 +13,7 @@ import {
   saveLocalRoomIdentity,
   loadLocalRoomIdentity,
 } from "@/lib/room-client";
-import { CHARACTER_LABELS, CHARACTER_COLORS, clipUrl } from "@/lib/types";
+import { CHARACTER_LABELS, CHARACTER_COLORS, formatClipTime } from "@/lib/types";
 import type { RoomStudentProgress, RoomChatMessage, CaseStep, CaseMeta, Language } from "@/lib/types";
 
 type Stage = "checking" | "gate" | "join" | "interview" | "complete";
@@ -211,7 +211,7 @@ export default function RoomPage({ params }: { params: Promise<{ code: string }>
           <p className="text-xs uppercase tracking-[0.16em] mb-2" style={{ color: "var(--color-grey-warm)" }}>
             Classroom session {code}
           </p>
-          <h1 className="text-2xl mb-1" style={{ fontFamily: "Georgia, serif" }}>{meta?.title || "Every Second Counts"}</h1>
+          <h1 className="text-2xl mb-1" style={{ fontFamily: "Georgia, serif" }}>{meta?.title || "Matters of the Heart"}</h1>
           <p className="text-sm mb-6" style={{ color: "var(--color-grey-warm)" }}>{meta?.subtitle}</p>
 
           <label className="block text-xs mb-1" style={{ color: "var(--color-grey-warm)" }}>Your name</label>
@@ -292,10 +292,9 @@ export default function RoomPage({ params }: { params: Promise<{ code: string }>
           <div className="rounded-xl p-4" style={{ background: "var(--color-paper-card)", border: "1px solid var(--color-line)" }}>
             <p className="text-sm leading-relaxed">{step?.settingNote}</p>
             {typeof step?.clipStart === "number" && (
-              <a href={clipUrl(step.clipStart)} target="_blank" rel="noopener noreferrer"
-                className="inline-block mt-2 text-xs underline" style={{ color: "var(--color-sage)" }}>
-                ▶ Watch this scene in the clip
-              </a>
+              <p className="mt-2 text-xs" style={{ color: "var(--color-sage)" }}>
+                🎬 Matching scene in the class video at {formatClipTime(step.clipStart)}
+              </p>
             )}
           </div>
 

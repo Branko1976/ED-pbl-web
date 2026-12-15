@@ -1,12 +1,15 @@
 // =============================================================================
-// CASE DATA: "Every Second Counts" — Emergency Department PBL (six stations)
-// Inspired by the documentary clip "Emergency Cases: Barnsley Hospital |
-// Casualty 24-7: Every Second Counts" (YouTube R-ruUjE_s20).
+// CASE DATA: "Matters of the Heart" — Cardiovascular PBL (Module 2.01)
+// Built from:
+//   - "2.01 Matters of the heart" case scenario (PDF): Dr Abira Dhar (GP),
+//     Ngozi Achebe (angina), Jack Matthews (post-MI), Aaron Beesley (medical
+//     student), Kostas Vasiliou (PhD researcher).
+//   - Video "cardiac arrest 4" (documentary footage of a resus team managing an
+//     out-of-hospital cardiac arrest). The people in the video are real, so the
+//     resus characters below are FICTIONALISED composites.
 //
-// The patients in the clip are real people. All names, ages and personal
-// details below are FICTIONALISED. Part A of each station follows what is
-// shown in the clip; Part B ("beyond the clip") is invented teaching content
-// that extends the story and should be checked by the tutor before use.
+// Part B of each station, and the whole resus patient story, extend beyond the
+// source material. The tutor should check this content before use.
 // =============================================================================
 //
 // This file is the single source of truth for:
@@ -14,476 +17,313 @@
 //   2) What each simulated character is allowed to reveal at each step
 //   3) Tutor objectives & rubric per step, used for LLM-suggested scoring
 //
-// Each step belongs to one patient station (`patient`). Facts are cumulative
-// only WITHIN a station, so characters never leak another patient's details.
-
-export const VIDEO_ID = "R-ruUjE_s20";
-export const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`;
-
-export function clipUrl(seconds) {
-  return `${VIDEO_URL}&t=${Math.max(0, Math.floor(seconds || 0))}s`;
-}
+// Each step belongs to one station (`patient`). Facts are cumulative only
+// WITHIN a station, so characters never leak another station's details.
+// `clipStart` (seconds) marks the matching scene in the video, shown to the
+// student as a timestamp for the tutor to play in class.
 
 export const CASE_META = {
-  id: "ed-every-second-counts",
-  title: "Every Second Counts",
-  subtitle: "PBL Scenario — A Shift in the Emergency Department (6 patients)",
+  id: "matters-of-the-heart",
+  title: "Matters of the Heart",
+  subtitle: "PBL Scenario — Module 2.01: Coronary Heart Disease, Cardiac Arrest & Heart Failure",
   objectives: [
-    "Take a focused, patient-centred history in the emergency department from patients, relatives and paramedics.",
-    "Recognise red flags behind 'minor' or vague presentations (e.g. new confusion, incontinence, stoicism in pain).",
-    "Plan proportionate investigations and interpret basic results (X-ray, bloods, observations).",
-    "Manage pain, procedural anxiety and needle phobia, respecting capacity and consent.",
-    "Communicate bad news, uncertainty and next steps clearly to patients and families.",
-    "Recognise how environmental factors (a heat wave) affect older and chronically ill patients.",
+    "Distinguish angina from other causes of chest pain by history, and explain its pathophysiology (atherosclerosis) and treatment.",
+    "Describe modifiable and non-modifiable risk factors for coronary heart disease, and why CHD is more common in poorer urban areas.",
+    "Outline the Advanced Life Support algorithm, the reversible causes of cardiac arrest (4 Hs and 4 Ts) and team decision-making about stopping resuscitation.",
+    "Explain the benefits of cardiac rehabilitation after myocardial infarction, including the psychological component.",
+    "Explain the pathophysiology, investigation and treatment of heart failure using Starling's law, and examine the cardiovascular system.",
+    "Compare epidemiological study designs (cohort, case-control, cross-sectional, RCT, qualitative) and their outputs.",
+    "Reflect on the ethics of students learning practical skills on real patients, and of recruiting patients for research.",
   ],
   background:
-    "Students watch the documentary clip, then step into the department themselves. Each station starts " +
-    "where the clip shows the patient arriving (Part A) and continues past where the clip ends (Part B), " +
-    "with results, complications and decisions the clip does not show. Names and personal details are " +
-    "fictionalised; the clinical situations are inspired by the clip.",
+    "You are a medical student on placement with Dr Abira Dhar, a GP in an inner-city practice, with a shift in the " +
+    "Emergency Department resuscitation room along the way. You will meet patients across the course of coronary heart " +
+    "disease: a woman with new chest pain, a woman brought in in cardiac arrest, a man recovering from a heart attack, " +
+    "and a researcher asking why heart disease is more common in poorer areas. Names in the resus scenes are fictionalised.",
 };
 
 // -----------------------------------------------------------------------------
 // STEP DEFINITIONS
 // -----------------------------------------------------------------------------
-//   key, order, label, patient   - identifiers; `patient` groups a station
-//   clipStart                    - seconds into the YouTube clip for this scene
-//   settingNote                  - scene-setting shown to students
-//   availableCharacters          - who can be addressed this step
-//   revealedFacts                - facts characters may use (cumulative within the station)
-//   tutorObjectives, rubric      - used by the AI scorer
-//   tutorOnlyNotes               - tutor dashboard only
 
 export const STEPS = [
-  // ── Station 1: glass in the hand ─────────────────────────────────────────
+  // ── Station 1: Ngozi Achebe — "heartburn" ────────────────────────────────
   {
-    key: "neil_a",
+    key: "ngozi_a",
     order: 0,
-    patient: "neil",
-    clipStart: 0,
-    label: "1A · Neil — glass in the hand",
+    patient: "ngozi",
+    label: "1A · Ngozi — 'heartburn' at the GP",
     settingNote:
-      "Minors area, mid-afternoon in a heat wave. Neil Haworth, 61, a self-employed gardener, walks in holding a tea " +
-      "towel around his right hand. He cut it on a broken glass while washing up and says a piece is still stuck in it. " +
-      "You are the clinician seeing him.",
-    availableCharacters: ["neil", "narrator"],
+      "Monday morning at Dr Dhar's GP practice. Ngozi Achebe, 55, has come in complaining of 'heartburn'. " +
+      "Dr Dhar asks you to take the history while she listens.",
+    availableCharacters: ["ngozi", "narrator"],
     revealedFacts: [
-      "Neil Haworth, 61, self-employed gardener, right-handed.",
-      "Injury about 1 hour ago: a drinking glass broke in the washing-up bowl and cut the palm of his right hand near the base of the index finger.",
-      "He wrapped it in a tea towel; the towel has stuck to the wound with dried blood.",
-      "A shard of glass is visible in the wound.",
-      "Bleeding is controlled. He has no numbness or tingling in his fingers and can move them all.",
-      "Tetanus: last booster he can remember was 'years ago, when I cut myself on a fence' — he is not sure of the date.",
-      "Past history: hypertension on amlodipine. No allergies. Not on blood thinners.",
-      "He is a bit squeamish about needles and blood and has fainted once before at a blood test.",
-      "Observations: HR 88, BP 148/90, RR 16, SpO2 98%, temp 36.8.",
-      "Exam (if asked): 1.5 cm laceration on the thenar side of the palm with a visible glass fragment; capillary refill normal; sensation intact on both sides of each finger; full flexion and extension of all fingers against resistance.",
+      "Ngozi Achebe, 55, works as a school administrator; married, two adult children.",
+      "Today's episode: central chest 'tightness/burning' that came on while running for the bus, spread a little to her throat and left arm, and settled within about 5 minutes once she sat down on the bus.",
+      "Antacids 'don't work at all'.",
+      "On reflection she has had 3–4 similar episodes in the last two months, always when hurrying or climbing the stairs at work, never at rest.",
+      "No pain lying flat or after meals; no acid taste; no cough or fever; not breathless at rest; no palpitations or fainting.",
+      "Risk factors: hypertension (on amlodipine, often forgets it), BMI 31, ex-smoker (stopped 10 years ago, 20 pack-years), father died of a heart attack aged 60. Never had her cholesterol checked. Not diabetic as far as she knows.",
+      "Diet: busy, eats lots of takeaway and fried food at work; little exercise.",
+      "Medications: amlodipine 5 mg. No allergies. Post-menopausal.",
+      "Observations (if asked): pulse 84 regular, BP 158/94, SpO2 98%, BMI 31.",
+      "Examination (if asked): heart sounds normal, no murmurs, chest clear, no ankle swelling, epigastrium not tender.",
+      "Resting ECG in surgery (if asked): sinus rhythm, no acute changes.",
     ],
     tutorObjectives: [
-      "Take a focused history of a hand laceration: mechanism, time, hand dominance, occupation, tetanus status, anticoagulants.",
-      "Examine/ask about neurovascular status and tendon function distal to the wound.",
-      "Discuss options for analgesia/anaesthesia (local anaesthetic vs Entonox) and anticipate vasovagal syncope — position the patient lying down.",
-      "Recognise that glass is radio-opaque and an X-ray is needed to exclude retained fragments.",
+      "Take a structured chest-pain history (SOCRATES): site, onset, character, radiation, exacerbating/relieving factors, timing.",
+      "Recognise the pattern of stable angina (exertional, relieved by rest, not relieved by antacids) and distinguish it from reflux.",
+      "Take a cardiovascular risk-factor history: smoking, BP, lipids, diabetes, weight, family history, diet and exercise.",
+      "Screen for red flags of acute coronary syndrome (pain at rest, prolonged pain, sweating, breathlessness).",
     ],
     rubric: [
-      "Asked about mechanism, timing, hand dominance and occupation.",
-      "Assessed or asked about sensation, circulation and tendon function distal to the wound.",
-      "Asked about tetanus status, allergies and anticoagulants.",
-      "Explained the procedure/anaesthetic options clearly and addressed fainting risk (e.g. lying the patient down).",
+      "Characterised the pain fully (site, radiation, trigger, duration, what relieves it).",
+      "Identified that exertion brings it on and rest relieves it, and that antacids don't help.",
+      "Asked about cardiovascular risk factors including family history.",
+      "Screened for features of unstable angina / acute coronary syndrome.",
     ],
     tutorOnlyNotes:
-      "In the clip the nurse practitioner offers local anaesthetic or Entonox, lies the patient down because 'men faint a lot', " +
-      "removes the glass, then sends him to X-ray to check nothing is left. Good place to discuss vasovagal syncope and why glass shows on X-ray.",
+      "Source: PDF. Expect students to propose angina vs GORD vs musculoskeletal pain. Good point to discuss the pathophysiology of atheroma and why demand ischaemia causes exertional pain. Most history details beyond the PDF are invented.",
   },
   {
-    key: "neil_b",
+    key: "ngozi_b",
     order: 1,
-    patient: "neil",
-    clipStart: 194,
-    label: "1B · Neil — after the X-ray (beyond the clip)",
+    patient: "ngozi",
+    label: "1B · Ngozi — explaining angina, and a blood test",
     settingNote:
-      "The glass came out in one piece under local anaesthetic. Neil is back from X-ray and the image is ready. " +
-      "He wants to know if he can go back to work tomorrow — he has three gardens booked this week.",
-    availableCharacters: ["neil", "narrator"],
+      "Dr Dhar thinks Ngozi has angina. She asks you to explain the diagnosis and the treatment plan to Ngozi. " +
+      "Blood tests for cholesterol and HDL are needed — and you'd like to take the blood yourself, although you have only practised in the clinical skills lab.",
+    availableCharacters: ["ngozi", "dr_dhar", "narrator"],
     revealedFacts: [
-      "X-ray report: one further 3 mm radio-opaque foreign body in the soft tissue of the palm, about 1 cm from the original wound. No bony injury.",
-      "After the local anaesthetic wears off he notices slight tingling along the thumb side of his index finger.",
-      "Re-examination (if asked): reduced light-touch sensation on the radial side of the index finger tip; tendon function intact.",
-      "He works alone, outdoors, handling soil and thorny plants every day. He does not have sick pay.",
-      "Plan available in the department: hand surgery team can see him in a hand trauma clinic within 48 hours.",
+      "Plan agreed by Dr Dhar: bisoprolol 2.5 mg daily to prevent symptoms, GTN spray under the tongue for attacks, aspirin 75 mg daily, and referral to the rapid-access chest pain clinic for further investigation (e.g. CT coronary angiography).",
+      "Lifestyle advice: diet, weight, regular activity, alcohol within limits, taking her BP tablets regularly.",
+      "Blood tests needed: total cholesterol, HDL, HbA1c, kidney function, full blood count.",
+      "Ngozi is worried: 'My father died of his heart at 60 — am I going to have a heart attack?'",
+      "She is not sure about a student taking her blood: 'Have you done this before?' She has small, difficult veins and has needed two attempts at hospital before.",
+      "If the student is honest about their inexperience and explains that Dr Dhar will supervise and take over after one attempt, Ngozi agrees.",
+      "Blood results (later): total cholesterol 6.8 mmol/L, HDL 0.9 mmol/L, HbA1c 44 mmol/mol, eGFR 78. QRISK3 about 18%.",
     ],
     tutorObjectives: [
-      "Act on a retained foreign body found on X-ray rather than discharging.",
-      "Recognise a possible digital nerve injury and the need for hand surgery referral.",
-      "Give safety-netting advice: infection signs, wound care, tetanus, return precautions.",
-      "Address the patient's work and financial concerns realistically and empathetically.",
+      "Explain angina and atherosclerosis in plain language, checking understanding.",
+      "Explain each medicine's purpose (symptom prevention, rescue GTN, aspirin for secondary prevention) and how to use GTN, including when to call 999.",
+      "Give personalised, achievable lifestyle advice.",
+      "Obtain valid consent as a student: be honest about inexperience, offer the right to refuse, agree a limit on attempts.",
     ],
     rubric: [
-      "Explained the X-ray finding and why a further fragment matters.",
-      "Re-checked sensation/tendon function and recognised possible nerve injury.",
-      "Arranged appropriate follow-up/referral and tetanus cover.",
-      "Gave clear safety-netting and discussed return to work with empathy.",
+      "Explained angina clearly without jargon and checked understanding.",
+      "Explained the medicines, including GTN use and when to call an ambulance.",
+      "Responded to her fear about her father's death with empathy.",
+      "Asked consent for the blood test honestly, stating student status and inexperience, and respected her choice.",
     ],
     tutorOnlyNotes:
-      "Invented extension: retained fragment + digital nerve injury. Students should not promise he can work normally tomorrow.",
+      "Source: PDF (Aaron's venepuncture). Use this for the ethics discussion: patient interest vs students' need to learn, and supervision. Blood results and QRISK are invented.",
   },
 
-  // ── Station 2: ankle injury ──────────────────────────────────────────────
+  // ── Station 2: Resus — out-of-hospital cardiac arrest (from the video) ───
   {
-    key: "gary_a",
+    key: "resus_a",
     order: 2,
-    patient: "gary",
-    clipStart: 194,
-    label: "2A · Gary — ankle injury",
+    patient: "resus",
+    clipStart: 0,
+    label: "2A · Resus — cardiac arrest handover",
     settingNote:
-      "Paramedic Phil brings Gary Booth, 44, into Bay 2 on a trolley after he fell awkwardly. Gary is quiet and " +
-      "not complaining, but his face says otherwise. Phil gives you a handover, then you take over.",
-    availableCharacters: ["gary", "phil", "narrator"],
+      "Your placement includes a shift in the Emergency Department. The resus bay is ready: the ambulance crew wheel in a woman in her sixties " +
+      "who has had a cardiac arrest. The team are about to confirm the arrest and take the handover. You are part of the team.",
+    availableCharacters: ["paramedic", "resus_nurse", "narrator"],
     revealedFacts: [
-      "Gary Booth, 44, warehouse forklift driver, lives with his partner and two teenage children.",
-      "Fell about 90 minutes ago stepping off a kerb outside his house; his left ankle 'went over' and he heard a crack.",
-      "He could not weight-bear at the scene. He did not hit his head and had no loss of consciousness.",
-      "Paramedic gave Entonox and 1 g paracetamol en route. Pain now 7/10, he says '5'.",
-      "Smoker, 15 a day. Type 2 diabetes on metformin. No allergies.",
-      "He plays down his pain: 'I'm from Barnsley, we're hard.'",
-      "Observations: HR 102, BP 152/94, RR 18, SpO2 97%, temp 36.6.",
-      "Exam (if asked): swollen, bruised left ankle, tender over the posterior edge and tip of the lateral malleolus and over the medial malleolus; foot warm, pulses palpable, sensation intact.",
-      "X-ray (once requested): bimalleolar fracture of the left ankle with lateral talar shift.",
+      "Patient: Linda Ward, 64 (fictionalised). Found collapsed at home by a neighbour; time she was last seen well is unknown.",
+      "Paramedic handover: she arrested on route for about 3 minutes, had return of spontaneous circulation (ROSC) for about 5 minutes, then arrested again until arrival.",
+      "Treatment so far: 4 doses of adrenaline 1 mg, 250 ml fluid. The only access is an intraosseous (IO) needle in the left shin. She has been intubated by the crew.",
+      "Collective downtime since the crew arrived: about 1 hour. She was warm, with no rigor mortis.",
+      "On arrival a pause for a pulse check: a slow, weak central pulse is present. A 12-lead ECG is requested.",
+      "Shortly afterwards she loses her pulse again and CPR is restarted. Rhythm checks are every 2 minutes.",
+      "Neighbour reports (via paramedic): she lives with her husband, who is on his way; she 'had a bad heart' and kidney problems; the crew brought her medication bag (ramipril, spironolactone, bisoprolol, furosemide, atorvastatin).",
+      "Narrator results (if asked): ECG during the brief ROSC shows a very slow, broad-complex rhythm (~36/min) with peaked T waves; between pulses the monitor shows a non-shockable rhythm (PEA/asystole).",
     ],
     tutorObjectives: [
-      "Take a structured handover (e.g. ATMIST/SBAR) from the paramedic.",
-      "Assess pain properly in a stoic patient and offer adequate analgesia (IV access, IV opioids).",
-      "Apply Ottawa ankle rules and check neurovascular status.",
-      "Recognise an unstable ankle fracture needing reduction, backslab and orthopaedic referral.",
+      "Receive a structured paramedic handover (e.g. ATMIST) and summarise it to the team.",
+      "Apply the ALS algorithm: high-quality CPR, rhythm checks every 2 minutes, shockable vs non-shockable pathway, adrenaline every 3–5 minutes, securing IV access.",
+      "Recognise the importance of team roles and closed-loop communication.",
+      "Start thinking about the underlying cause from the history (medications, kidney disease).",
     ],
     rubric: [
-      "Took/clarified a clear handover from the paramedic.",
-      "Explored pain beyond the stated score and offered appropriate analgesia.",
-      "Asked about/checked neurovascular status and relevant history (diabetes, smoking).",
-      "Explained the X-ray result and the immediate plan (reduction, plaster, orthopaedics).",
+      "Elicited the key handover facts: timings, ROSC episodes, drugs given, access, downtime.",
+      "Described or directed correct ALS steps (CPR quality, rhythm checks, adrenaline timing, access).",
+      "Used clear, closed-loop communication with team members.",
+      "Asked about history/medications relevant to possible reversible causes.",
     ],
     tutorOnlyNotes:
-      "Clip: paramedic notes he is in pain despite not complaining; X-ray shows fracture, plaster applied, ortho/CT. Diabetes and smoking are invented risk factors for healing.",
+      "Video 0:00–3:30: handover (arrested on route 3 min, ROSC 5 min, re-arrest; 4 adrenaline; 250 ml fluid; IO left shin; downtime ~1 h; warm, no rigor), weak pulse, then loses pulse again. Patient name and medication history are invented.",
   },
   {
-    key: "gary_b",
+    key: "resus_b",
     order: 3,
-    patient: "gary",
-    clipStart: 300,
-    label: "2B · Gary — surgery and recovery (beyond the clip)",
+    patient: "resus",
+    clipStart: 220,
+    label: "2B · Resus — reversible causes and when to stop",
     settingNote:
-      "The orthopaedic team say the fracture needs an operation (open reduction and internal fixation). " +
-      "Gary asks you how long he'll be off work, and his partner has just texted asking 'is it serious?'",
-    availableCharacters: ["gary", "narrator"],
+      "Thirty minutes on, Linda remains in cardiac arrest with brief returns of a weak pulse. A blood gas is back and the consultant, " +
+      "Dr Hale, has come to help. The team must decide whether there is anything else reversible — or whether to stop. Her husband, Michael, has just arrived in the relatives' room.",
+    availableCharacters: ["consultant", "resus_nurse", "husband", "narrator"],
     revealedFacts: [
-      "Orthopaedic plan: open reduction and internal fixation once swelling settles, likely in 5–7 days; admit for elevation.",
-      "Post-reduction X-ray: improved alignment in backslab. Foot still warm with intact sensation.",
-      "HbA1c last month was 71 mmol/mol (poorly controlled diabetes).",
-      "He worries about money: he is paid hourly and is the main earner.",
-      "He would 'never' stop smoking, but admits his dad lost a toe to diabetes.",
-      "Expected course (if asked): 6 weeks non-weight-bearing, total recovery months; risks include infection, poor wound healing, DVT.",
+      "Blood gas: pH < 6.8, lactate 9.5 mmol/L, potassium 8.1 mmol/L, glucose 6.2, haemoglobin 118.",
+      "Treatment given for hyperkalaemia: calcium chloride, sodium bicarbonate, insulin with 50 ml of 50% glucose. A further dose of adrenaline has been given.",
+      "Echo (point-of-care, if asked): very poor cardiac activity, no pericardial effusion, right ventricle not dilated.",
+      "No signs of tension pneumothorax; temperature 36.1; no evidence of overdose.",
+      "Despite treatment, the rhythm remains a very slow broad-complex rhythm (QRS very wide, ~36/min) with no effective output.",
+      "Total downtime is at least an hour plus an unknown period before she was found.",
+      "Consultant's view: the only correctable cause found (hyperkalaemia) has been treated; nothing else reversible is seen; he asks every team member, however junior, whether they agree with stopping if she arrests again.",
+      "Husband Michael, 66: she had heart failure after a heart attack 4 years ago and chronic kidney disease; she had been 'more tired' this week and had diarrhoea and vomiting for 2 days but kept taking all her tablets. He does not yet know how serious things are.",
+      "Outcome (if the team agrees): resuscitation is stopped and Linda is pronounced dead. The death is referred to the coroner because the cause is not yet certain.",
     ],
     tutorObjectives: [
-      "Explain the need for surgery and the expected recovery honestly.",
-      "Identify diabetes and smoking as risks for wound healing and infection; open a brief intervention on smoking.",
-      "Consider VTE prophylaxis and neurovascular monitoring (compartment syndrome warning signs).",
-      "Respond to the patient's financial and family worries.",
+      "Systematically review the 4 Hs and 4 Ts (hypoxia, hypovolaemia, hypo/hyperkalaemia/metabolic, hypothermia; thrombosis, tamponade, toxins, tension pneumothorax).",
+      "Interpret the blood gas and link hyperkalaemia to ACE inhibitor + spironolactone + dehydration + CKD.",
+      "Take part in a team-led decision to stop resuscitation, contributing a view and recognising futility.",
+      "Begin to break bad news to a relative using a structured approach (e.g. SPIKES), with honesty and compassion.",
     ],
     rubric: [
-      "Explained surgery and recovery in plain language.",
-      "Linked diabetes/smoking to healing risk and offered support to stop smoking non-judgementally.",
-      "Mentioned VTE risk or compartment syndrome/neurovascular warning signs.",
-      "Acknowledged work/family concerns and offered practical support (fit note, etc.).",
+      "Worked through the reversible causes systematically.",
+      "Interpreted the gas and explained the likely cause of hyperkalaemia.",
+      "Contributed appropriately to the team decision about stopping, recognising when further treatment is futile.",
+      "Spoke to the husband with empathy, a warning shot, clear language and space for questions.",
     ],
     tutorOnlyNotes:
-      "In reality the clip says he needed two operations and 9 days in hospital. HbA1c, smoking and finances are invented.",
+      "Video ~3:40–9:50: pH < 6.8, lactate 9.5; 'eight reversible causes'; consultant recap (bicarbonate, calcium chloride, adrenaline, insulin/dextrose with 50 ml 50% glucose); 'the only thing I can see that's correctable is the potassium'; 'is everyone happy with that'; team-led decision regardless of seniority; QRS wide and slow (~36); decision to switch off life support. The diarrhoea/vomiting history, K+ value and coroner detail are invented.",
   },
 
-  // ── Station 3: elderly fall, hip ─────────────────────────────────────────
+  // ── Station 3: Jack Matthews — after his heart attack ────────────────────
   {
-    key: "harold_a",
+    key: "jack_a",
     order: 4,
-    patient: "harold",
-    clipStart: 331,
-    label: "3A · Harold — fall at a friend's house",
+    patient: "jack",
+    label: "3A · Jack — first visit after his heart attack",
     settingNote:
-      "Harold Whitaker, 84, fell at his friend Dennis's house this afternoon and is in a lot of pain in his right hip. " +
-      "Dennis came in the ambulance with him. Harold is polite, chatty and doesn't want to be 'a nuisance'.",
-    availableCharacters: ["harold", "dennis", "narrator"],
+      "Back at the GP practice. Jack Matthews, 58, is on Dr Dhar's list for the first time since he was discharged after a heart attack. " +
+      "He looks flat and tired. Dr Dhar asks you to start the consultation.",
+    availableCharacters: ["jack", "narrator"],
     revealedFacts: [
-      "Harold Whitaker, 84, retired steelworker, lives alone in a bungalow.",
-      "Fell about 3 pm getting up from Dennis's settee; he felt 'a bit light-headed' first, then his legs went. Landed on his right side.",
-      "Could not get up; pain in the right groin/hip. Had paracetamol only.",
-      "Does not drink or smoke ('no bad habits').",
-      "His wife Margaret died 8 months ago after breast cancer; he nursed her through it. He becomes tearful talking about her.",
-      "Since she died he eats poorly, sometimes skips meals, and has had two 'wobbly' moments at home this month.",
-      "Medications: ramipril, bendroflumethiazide, tamsulosin, and a sleeping tablet his GP started after Margaret died.",
-      "Dennis says Harold 'hasn't been himself' and has lost weight.",
-      "Observations: HR 92, BP lying 128/76 (standing not possible), RR 18, SpO2 94% on air, temp 36.4, glucose 5.8.",
-      "Exam (if asked): right leg shortened and externally rotated; pain on any hip movement; foot pulses present.",
-      "X-ray (once requested): displaced intracapsular fracture of the right neck of femur.",
+      "Jack Matthews, 58, former plasterer; had to stop work because of worsening angina. Lives alone in a council flat; divorced; one daughter he rarely sees, and a grandson he adores.",
+      "Heart attack 4 weeks ago: walking home from the shops he got chest pain like his angina, but sitting down and his GTN spray did not help and it became excruciating. A passer-by called an ambulance when she saw him slumped on the pavement, breathless, pale and sweaty.",
+      "In A&E an ECG and troponin confirmed a myocardial infarction; he had a stent ('they put a tube in through my wrist') and was in hospital 4 days.",
+      "Discharge medicines: aspirin, ticagrelor, atorvastatin 80 mg, bisoprolol, ramipril, GTN spray. He admits he sometimes misses doses.",
+      "Still smokes 15–20 a day; has tried to stop several times. 'It's the only thing I've got left.'",
+      "Diet: says it's impossible to eat healthily on benefits — carrots might be cheap, but the tasty fruit (pineapples, mangoes, grapes, berries) costs a fortune.",
+      "Mood: low most days, poor sleep, little enjoyment, worries about money; feels useless since he can't work. No thoughts of ending his life if asked, but 'some days I wonder what the point is'.",
+      "Since discharge: gets breathless walking up the two flights to his flat, and his ankles swell by the evening. He has to sleep on 3 pillows.",
+      "He threw away the cardiac rehabilitation letter: 'Exercise classes aren't for the likes of me.'",
     ],
     tutorObjectives: [
-      "Take a falls history: prodrome, mechanism, previous falls, medications, alcohol, living situation.",
-      "Recognise and respond to emotional cues (bereavement) — listening is part of care.",
-      "Offer adequate analgesia for a suspected hip fracture (e.g. fascia iliaca block, opioids) rather than accepting 'I'll manage'.",
-      "Interpret the clinical signs and X-ray of a neck of femur fracture.",
+      "Take a post-MI history: symptoms, medication understanding and adherence, risk factors.",
+      "Recognise and explore low mood after MI (screen for depression, e.g. PHQ-2/PHQ-9) and ask about suicidal thoughts safely.",
+      "Explore the social determinants of his health (income, food, housing, isolation) without judgement.",
+      "Notice symptoms suggesting heart failure (exertional breathlessness, orthopnoea, ankle swelling).",
     ],
     rubric: [
-      "Explored what happened before the fall (prodrome/syncope) and previous falls.",
-      "Asked about medications and identified potentially contributing drugs.",
-      "Responded empathetically to the patient's bereavement.",
-      "Offered appropriate analgesia and explained the likely fracture and next steps.",
+      "Explored what happened during the MI and his understanding of his medicines.",
+      "Asked about mood and screened for depression and risk sensitively.",
+      "Explored smoking, diet and finances in a non-judgemental way.",
+      "Identified and asked about symptoms of possible heart failure.",
     ],
     tutorOnlyNotes:
-      "In the clip he talks about his wife's breast cancer and a nurse takes time to listen. Medication list and prodrome are invented to drive a falls review.",
+      "Source: PDF (Jack's story). The stent, discharge meds, mood details and heart-failure symptoms are invented to set up 3B.",
   },
   {
-    key: "harold_b",
+    key: "jack_b",
     order: 5,
-    patient: "harold",
-    clipStart: 445,
-    label: "3B · Harold — after the X-ray (beyond the clip)",
+    patient: "jack",
+    label: "3B · Jack — checking for heart failure, and cardiac rehab",
     settingNote:
-      "Harold is being referred to orthopaedics for a hip operation tomorrow. He asks you, quietly, " +
-      "whether there is any point 'at my age, with nobody at home'.",
-    availableCharacters: ["harold", "dennis", "narrator"],
+      "Dr Dhar wants to exclude heart failure. She asks you to gain Jack's consent and examine his cardiovascular system, " +
+      "showing where to listen for the aortic, pulmonary, tricuspid and mitral valves — and then to try to persuade him to give cardiac rehab a go.",
+    availableCharacters: ["jack", "dr_dhar", "narrator"],
     revealedFacts: [
-      "Orthopaedic plan: hemiarthroplasty within 36 hours as per hip fracture pathway.",
-      "Bloods: Hb 118, sodium 129 (low), potassium 3.3, creatinine 98, CK normal.",
-      "ECG: sinus rhythm 90/min, no acute changes. Lying/standing BP not yet possible.",
-      "He admits he sometimes 'can't see the point' since Margaret died, but has no plan to harm himself and says he would 'never do that to the family'.",
-      "He has a daughter in Leeds he doesn't like to 'bother'.",
-      "Dennis offers to help with shopping after discharge.",
+      "Examination (report only what the student examines): pulse 92 regular; BP 128/82; JVP raised 4 cm; displaced apex beat (6th intercostal space, anterior axillary line); third heart sound; fine bibasal crackles; pitting oedema to mid-shin.",
+      "Auscultation sites: aortic — 2nd right intercostal space at the sternal edge; pulmonary — 2nd left intercostal space at the sternal edge; tricuspid — 4th/5th left intercostal space at the lower left sternal edge; mitral — 5th intercostal space, mid-clavicular line (apex).",
+      "Investigations Dr Dhar can arrange: NT-proBNP (result later: 2,400 ng/L), ECG (old anterior Q waves), referral for echocardiogram (later: ejection fraction 35%).",
+      "Cardiac rehab programme: 8 weeks of supervised exercise, education about heart disease and medicines, smoking cessation support, and psychological support for depression and anxiety. Free, with bus fare reimbursed.",
+      "If the student listens, addresses his concerns (cost, embarrassment, 'not for people like me') and links rehab to his goals (getting back to some work, playing with his grandson), Jack agrees to go to one session.",
     ],
     tutorObjectives: [
-      "Recognise hyponatraemia (thiazide + poor intake) as a possible contributor to falls and delirium risk.",
-      "Explain the hip-fracture pathway and the benefits of early surgery.",
-      "Assess mood and risk sensitively after a disclosure of hopelessness.",
-      "Plan for discharge: falls review, medication review, social support, involving family.",
+      "Gain consent before examination and perform/describe a cardiovascular examination including valve auscultation areas.",
+      "Recognise signs of heart failure and plan investigations (NT-proBNP, echo).",
+      "Explain the evidence for cardiac rehabilitation (reduced re-infarction and mortality) in plain language.",
+      "Use a motivational, patient-centred approach to behaviour change (rehab, smoking).",
     ],
     rubric: [
-      "Identified the low sodium and linked it to medication/intake and falls.",
-      "Explained why surgery is recommended at his age in clear language.",
-      "Asked about mood, hopelessness and risk safely and kindly.",
-      "Discussed support after discharge (family, friends, falls/medication review).",
+      "Asked for consent before examining.",
+      "Correctly described the four auscultation areas and recognised signs of heart failure.",
+      "Planned appropriate investigations for heart failure.",
+      "Encouraged cardiac rehab using his own goals and concerns rather than lecturing.",
     ],
-    tutorOnlyNotes: "Entirely invented extension; the clip ends at the X-ray and a cup of tea.",
+    tutorOnlyNotes:
+      "Source: PDF (examination, auscultation areas, cardiac rehab with psychological component). Exam findings and results are invented; they set up the Starling's law discussion in 4B.",
   },
 
-  // ── Station 4: moped crash, needle phobia ────────────────────────────────
+  // ── Station 4: Kostas Vasiliou and Dr Dhar — research and reflection ─────
   {
-    key: "liam_a",
+    key: "kostas_a",
     order: 6,
-    patient: "liam",
-    clipStart: 505,
-    label: "4A · Liam — moped crash, won't have a needle",
+    patient: "kostas",
+    label: "4A · Kostas — researching heart disease and poverty",
     settingNote:
-      "Liam Carter, 18, came off his moped at speed. He was wearing a helmet. His right arm is bandaged and very painful, " +
-      "and he is refusing a cannula: 'I don't do needles.' He is on his own; his mum is on the phone on speaker.",
-    availableCharacters: ["liam", "liam_mum", "narrator"],
+      "Kostas Vasiliou, a PhD researcher, is meeting Dr Dhar to ask whether he can recruit patients from the practice for a qualitative study " +
+      "on why coronary heart disease is more common in poorer urban areas. Dr Dhar invites you to join and asks you to question him about his study.",
+    availableCharacters: ["kostas", "dr_dhar"],
     revealedFacts: [
-      "Liam Carter, 18, apprentice electrician. Lives with his mum.",
-      "Came off his moped at about 40 mph on a bend about an hour ago; hit the road with his right side. Helmet on, no head injury, no loss of consciousness.",
-      "Severe pain in right forearm and wrist; graze to right elbow and thigh. No neck pain, no chest or abdominal pain.",
-      "Paramedics offered IV morphine; he refused the needle and only had paracetamol and some Entonox.",
-      "Lifelong severe needle phobia since a bad blood test aged 7; he has fainted at the sight of needles.",
-      "He keeps asking for 'gas' and says he'd rather be in pain than have a needle.",
-      "No medical history, no medicines, no allergies. Vapes; occasional cannabis at weekends.",
-      "Mum (on the phone) is at work 40 minutes away and very worried.",
-      "Observations: HR 112, BP 134/78, RR 20, SpO2 99%, temp 36.9. GCS 15.",
-      "Exam (if asked): obvious deformity of the right distal forearm; radial pulse present; reduced sensation on the back of the thumb/first web space; extensive road-rash on the elbow.",
+      "Kostas's question: why does CHD prevalence remain higher in poorer urban areas than in affluent rural areas, even though incidence has fallen (probably helped by measures such as the ban on smoking in public places)?",
+      "He knows a lot about risk factors from long-term cohort studies (e.g. Framingham, Whitehall), but thinks the 'why' questions need qualitative methods: semi-structured interviews about daily life, food, work, stress and access to care.",
+      "Recruitment difficulty: people at the food bank where he volunteers are keen but often unsure of their own diagnosis, so he wants to recruit via GP practices.",
+      "Proposed recruitment: a poster in the waiting room and GPs handing information leaflets to suitable patients; patients then contact him directly.",
+      "He has ethics approval from a university ethics committee; consent is written, with the right to withdraw; interviews are recorded and anonymised.",
+      "He has not thought much about patients feeling pressured because their own GP hands them the leaflet.",
     ],
     tutorObjectives: [
-      "Do a primary survey mindset: mechanism of injury, head/neck/chest/abdomen screening, not just the obvious limb.",
-      "Explore the needle phobia with empathy and offer alternatives (oral/intranasal analgesia, Entonox, topical anaesthetic cream, distraction).",
-      "Assess capacity and respect an informed refusal from an 18-year-old adult.",
-      "Check neurovascular status and plan imaging (X-ray of forearm/wrist/elbow).",
+      "Explain the difference between incidence and prevalence.",
+      "Compare study designs: cohort, case-control, cross-sectional, RCT, qualitative; their strengths, weaknesses and outputs (relative risk, odds ratio, prevalence, themes).",
+      "Discuss social determinants of health and the inverse care law in CHD.",
+      "Identify ethical issues in recruiting patients via their GP (consent, coercion, confidentiality, selection bias).",
     ],
     rubric: [
-      "Asked about mechanism and screened for other injuries (head, neck, chest, abdomen).",
-      "Explored the needle fear non-judgementally and offered needle-free alternatives.",
-      "Respected his autonomy and checked his understanding of the risks of refusing (capacity).",
-      "Assessed neurovascular status and explained the need for an X-ray.",
+      "Asked about or explained incidence vs prevalence correctly.",
+      "Discussed why a qualitative design suits his question and what other designs would add.",
+      "Explored social determinants of CHD in poorer areas.",
+      "Raised ethical/recruitment issues such as consent, pressure from the GP and selection bias.",
     ],
     tutorOnlyNotes:
-      "Clip: needle phobia tests the junior doctor; he gets oral morphine, a sling and X-ray. 'People can make their own decisions… if of sound mind.' Mum being on the phone is invented.",
+      "Source: PDF (opening paragraph). Ethics-approval details and the coercion point are invented prompts for discussion.",
   },
   {
-    key: "liam_b",
+    key: "kostas_b",
     order: 7,
-    patient: "liam",
-    clipStart: 700,
-    label: "4B · Liam — he needs an operation (beyond the clip)",
+    patient: "kostas",
+    label: "4B · Debrief with Dr Dhar — Starling's law and study designs",
     settingNote:
-      "Liam's X-rays are back. The orthopaedic registrar says he needs an operation under general anaesthetic tonight or tomorrow, " +
-      "which means a cannula. Liam is panicking. His mum has just arrived.",
-    availableCharacters: ["liam", "liam_mum", "narrator"],
+      "End of the day. Dr Dhar asks you to explain the pathophysiology, investigation and treatment of heart failure using Starling's law — " +
+      "Jack's case in mind — and how the evidence for cardiac rehab was produced. She also asks how you felt about the blood test and the resus room.",
+    availableCharacters: ["dr_dhar"],
     revealedFacts: [
-      "X-ray: displaced fractures of both the radius and ulna in the distal third of the right forearm (both-bone fracture). Elbow and wrist joints otherwise normal.",
-      "Orthopaedic plan: open reduction and plate fixation under general anaesthetic within 24 hours.",
-      "The anaesthetist can offer an inhalational (gas) induction, with the cannula placed once he is asleep, plus a pre-med to reduce anxiety.",
-      "Topical anaesthetic cream (EMLA/Ametop) is available.",
-      "Reduced sensation over the back of the thumb persists (superficial radial nerve).",
-      "Mum says he 'went through this at the dentist' and that reassurance from her helps a lot.",
-      "Liam, if handled well, will agree to surgery with a gas induction and his mum present until he's asleep.",
+      "Dr Dhar knows the answers but will not lecture: she asks probing questions and gives hints, praising correct reasoning and correcting misconceptions gently.",
+      "Key points she is listening for: Starling's law (stroke volume rises with end-diastolic volume/preload up to a point); after MI the damaged ventricle works on a flatter curve, so higher filling pressures cause congestion (raised JVP, oedema, crackles) without a matching rise in output.",
+      "Treatment logic: diuretics reduce preload (symptoms); ACE inhibitors/ARNI, beta-blockers, MRAs and SGLT2 inhibitors improve prognosis; plus cardiac rehab.",
+      "Evidence: cardiac rehab benefits come from cohort studies and RCTs/meta-analyses; outputs such as relative risk and hazard ratios.",
+      "On the venepuncture: she now feels she should have discussed it with Ngozi first and agreed a limit on attempts; she asks the student what they think.",
+      "On resus: she asks how the student felt about the decision to stop, and reminds them about debriefs and support.",
     ],
     tutorObjectives: [
-      "Explain the injury and why surgery is needed without overwhelming him.",
-      "Negotiate a plan that addresses his phobia (gas induction, cream, pre-med, mum present) and obtain informed agreement.",
-      "Recognise that Liam is an adult: his mum can support but cannot consent for him.",
-      "Note the nerve symptom and document/escalate it.",
+      "Explain heart failure using the Frank–Starling curve and link signs to pathophysiology.",
+      "Outline investigations (NT-proBNP, echo, ECG, CXR) and treatment (symptomatic vs prognostic).",
+      "Link study designs to the evidence base for treatments such as cardiac rehab.",
+      "Reflect on professionalism: learning on real patients, consent, and coping after a death in resus.",
     ],
     rubric: [
-      "Explained the fracture and need for surgery clearly.",
-      "Offered concrete phobia-sensitive options and checked he understood them.",
-      "Kept Liam at the centre of the decision while involving his mum appropriately.",
-      "Mentioned the nerve symptom / neurovascular monitoring.",
-    ],
-    tutorOnlyNotes: "Clip says the doctor suspects a badly broken arm, possibly an operation and needles. The rest is invented.",
-  },
-
-  // ── Station 5: confusion and incontinence → infection ────────────────────
-  {
-    key: "trevor_a",
-    order: 8,
-    patient: "trevor",
-    clipStart: 721,
-    label: "5A · Trevor — 'wet through' and muddled",
-    settingNote:
-      "Trevor Hughes, 81, is brought in after an episode of losing control of his bladder and being confused this morning. " +
-      "His son Mark is with him. Trevor is hard of hearing and keen to go home.",
-    availableCharacters: ["trevor", "mark", "narrator"],
-    revealedFacts: [
-      "Trevor Hughes, 81, retired bus driver, lives with his wife June, who has early dementia; he is her main carer.",
-      "This morning he was found 'wet through' in his chair and was muddled about the day. One episode only; normal since.",
-      "He can tell when his bladder is full; 'a weak bladder' and some frequency for years. No pain passing urine.",
-      "Mark noticed a cough for about 4 days and that his dad was 'more tired and off his food'.",
-      "Trevor himself minimises: 'Just a bit of a cold.' He is worried about who is looking after June.",
-      "Past history: COPD (ex-smoker, 40 pack-years), atrial fibrillation on apixaban, benign prostatic hyperplasia.",
-      "Hard of hearing; does better if you speak slowly, face him and sit close.",
-      "Observations: HR 104 irregular, BP 112/64, RR 24, SpO2 90% on air, temp 37.9.",
-      "Exam (if asked): abdomen soft, non-tender, bladder not palpable; crackles at the right lung base; mildly disorientated to date (AMT 7/10).",
-      "Bloods (once requested): WCC 21.8, CRP 186, urea 11.2, creatinine 124, lactate 2.4.",
-    ],
-    tutorObjectives: [
-      "Adapt communication for hearing impairment and involve the son as collateral historian.",
-      "Treat new incontinence/confusion in an older person as a possible sign of acute illness (delirium) rather than 'just age'.",
-      "Recognise sepsis from observations and bloods and start the Sepsis Six.",
-      "Identify the social emergency: he is the carer for his wife with dementia.",
-    ],
-    rubric: [
-      "Adapted communication for hearing loss.",
-      "Obtained collateral history from the son and explored the onset of confusion.",
-      "Recognised abnormal observations/bloods as sepsis and outlined urgent management (oxygen, cultures, antibiotics, fluids).",
-      "Asked about home circumstances and who cares for his wife.",
+      "Explained Starling's law and applied it to heart failure after MI.",
+      "Outlined investigations and the rationale for treatment.",
+      "Linked study designs/outputs to clinical evidence.",
+      "Reflected honestly on the consent and resus experiences.",
     ],
     tutorOnlyNotes:
-      "Clip: single episode of urinary incontinence, normal abdo exam, WCC ~22, low oxygen, admitted, chest infection treated with antibiotics. The wife-carer detail is invented.",
-  },
-  {
-    key: "trevor_b",
-    order: 9,
-    patient: "trevor",
-    clipStart: 856,
-    label: "5B · Trevor — admission and a worried son (beyond the clip)",
-    settingNote:
-      "Trevor's chest X-ray is back and he is being admitted. Mark wants to know how serious this is, " +
-      "and Trevor wants to go home 'to see to June'.",
-    availableCharacters: ["trevor", "mark", "narrator"],
-    revealedFacts: [
-      "Chest X-ray: right lower lobe consolidation. No effusion.",
-      "CURB-65 = 3 (new confusion, urea 11.2 > 7, age ≥ 65; respiratory rate and blood pressure criteria not met).",
-      "Started on oxygen, IV co-amoxiclav and clarithromycin per local policy; blood and sputum cultures sent.",
-      "June is at home alone right now; a neighbour is with her until 6 pm.",
-      "Mark lives 20 minutes away and works shifts. He could stay tonight but not long term.",
-      "Trevor has not discussed resuscitation or ceilings of care before. He says 'I want to see June again, that's all.'",
-    ],
-    tutorObjectives: [
-      "Explain the diagnosis (pneumonia with delirium) and severity in plain language to the patient and son.",
-      "Use a severity score (CURB-65) to guide admission and antibiotics.",
-      "Arrange urgent care for the dependent spouse (social services/carer crisis).",
-      "Begin a sensitive conversation about what matters to him (and, if appropriate, ceilings of care).",
-    ],
-    rubric: [
-      "Explained the diagnosis and the need for admission clearly.",
-      "Used or referred to a severity assessment to justify management.",
-      "Took concrete action about his wife's care at home.",
-      "Explored what matters to Trevor with sensitivity.",
-    ],
-    tutorOnlyNotes: "Clip: kept overnight, antibiotics for chest infection, recovered. Wife, CURB-65 detail and ceilings of care are invented.",
-  },
-
-  // ── Station 6: breathless in the heat wave ───────────────────────────────
-  {
-    key: "vera_a",
-    order: 10,
-    patient: "vera",
-    clipStart: 952,
-    label: "6A · Vera — breathless in the heat wave",
-    settingNote:
-      "Vera Lockwood, 79, has been 'off colour' for 3 days. Today her daughter Karen found her confused and short of breath " +
-      "in a chair in her bedroom and called an ambulance. It is 31°C outside and the department is hot.",
-    availableCharacters: ["vera", "karen", "narrator"],
-    revealedFacts: [
-      "Vera Lockwood, 79, widow, lives alone in a top-floor flat with south-facing windows.",
-      "3 days of increasing breathlessness and tiredness during the heat wave; drinking little 'so I don't have to keep getting up for the loo'.",
-      "Cough with more sputum than usual, now green. Wheezy.",
-      "Today found by Karen in her bedroom chair, confused and breathless; now feels 'drained but better' after treatment.",
-      "Past history: COPD (home inhalers), two previous heart attacks (2015, 2019), heart failure, type 2 diabetes. Takes furosemide 40 mg daily.",
-      "Some tenderness in her chest wall when coughing; no central crushing pain like her heart attacks.",
-      "Paramedics/ED gave nebulised salbutamol and ipratropium and oral prednisolone.",
-      "Observations on arrival: HR 112, BP 104/58, RR 28, SpO2 86% on air (now 90% on 28% Venturi mask), temp 38.1.",
-      "Exam (if asked): dry mouth, reduced skin turgor; widespread wheeze with coarse crackles at the left base; mild ankle swelling; tender anterior chest wall.",
-      "Karen thinks her mum keeps taking her 'water tablet' even when she isn't drinking.",
-    ],
-    tutorObjectives: [
-      "Gather history from a breathless, recently confused patient and her daughter.",
-      "Build a differential: infective exacerbation of COPD, pneumonia, heart failure, ACS, dehydration/heat illness.",
-      "Use target oxygen saturations (88–92%) appropriate for COPD.",
-      "Recognise the heat wave, poor intake and diuretic as risks for dehydration and AKI.",
-    ],
-    rubric: [
-      "Took a structured history of the breathlessness including onset, sputum and chest pain.",
-      "Considered both cardiac and respiratory causes and asked relevant cardiac questions.",
-      "Recognised and explained appropriate oxygen targets for COPD.",
-      "Identified heat, fluid intake and medications as contributing factors.",
-    ],
-    tutorOnlyNotes:
-      "Clip: new confusion, SOB, previous heart attacks, given steroids and airway-opening medication, chest wall tenderness, waiting for blood results in the heat. COPD/HF/diabetes/furosemide details are invented.",
-  },
-  {
-    key: "vera_b",
-    order: 11,
-    patient: "vera",
-    clipStart: 1140,
-    label: "6B · Vera — the blood results (beyond the clip)",
-    settingNote:
-      "Vera's blood results and ECG are now available. Karen asks whether her mum can go home with her tonight, " +
-      "and Vera says she'd rather be in her own bed.",
-    availableCharacters: ["vera", "karen", "narrator"],
-    revealedFacts: [
-      "Bloods: WCC 15.4, CRP 98, urea 18.6, creatinine 168 (baseline 95), sodium 146, potassium 5.1, glucose 14.2.",
-      "High-sensitivity troponin: 34 ng/L at 0 h, 38 ng/L at 3 h (minimal change).",
-      "Venous blood gas: pH 7.36, pCO2 6.4 kPa, lactate 2.1.",
-      "ECG: sinus tachycardia, old Q waves inferiorly, no new ST changes.",
-      "Chest X-ray: left basal consolidation, hyperinflated lungs, no pulmonary oedema.",
-      "Plan available: admission to respiratory ward, IV fluids with caution, hold furosemide, antibiotics, steroids, nebulisers.",
-      "Vera's flat has no fan; the heat wave is forecast to last another 5 days.",
-    ],
-    tutorObjectives: [
-      "Interpret bloods: acute kidney injury from dehydration + diuretic, hypernatraemia, infection, stress hyperglycaemia.",
-      "Interpret a small, stable troponin rise in context (type 2 myocardial injury vs ACS).",
-      "Explain why admission is needed and negotiate with a patient who wants to go home.",
-      "Plan heat-wave safety for discharge (cooling, fluids, medication review, check-ins).",
-    ],
-    rubric: [
-      "Recognised AKI and linked it to dehydration and the diuretic.",
-      "Interpreted the troponin and ECG appropriately without over- or under-calling ACS.",
-      "Explained the need for admission respectfully and checked Vera's wishes.",
-      "Gave heat-wave and medication advice relevant to future discharge.",
-    ],
-    tutorOnlyNotes: "Entirely invented extension; the clip ends with Vera waiting for blood results.",
+      "Source: PDF (final paragraph: Starling's law; Dr Dhar refreshing her knowledge of study designs). Reflection prompts are invented.",
   },
 ];
 
@@ -509,7 +349,7 @@ export function getPreviousStep(currentKey) {
   return getStepByOrder(current.order - 1) || null;
 }
 
-// Facts are cumulative only within the same patient station.
+// Facts are cumulative only within the same station.
 export function getAllFactsUpToStep(stepKey) {
   const current = getStepByKey(stepKey);
   if (!current) return [];
@@ -521,137 +361,86 @@ export function getAllFactsUpToStep(stepKey) {
 // -----------------------------------------------------------------------------
 // CHARACTER DEFINITIONS
 // -----------------------------------------------------------------------------
-// `short` is the label used on buttons; `color` is the chat accent colour.
+// Labels/colours are mirrored in lib/types.ts (CHARACTER_LABELS / CHARACTER_COLORS).
 
 const PATIENT_RULES =
-  " Only reveal details when asked; answer like a real patient in a busy, hot emergency department, " +
-  "not like a textbook. You speak with a South Yorkshire flavour (e.g. 'love', 'me' for 'my', 'were' for 'was') but stay easy to understand.";
+  " Only reveal details when asked; answer like a real patient, not like a textbook. Use everyday words, not medical terms.";
 
 export const CHARACTERS = {
-  neil: {
-    name: "Neil Haworth",
-    short: "Neil (patient)",
-    color: "#B85C38",
-    role: "61-year-old gardener with glass in his hand",
+  ngozi: {
+    name: "Ngozi Achebe",
+    role: "55-year-old woman with chest pain she calls 'heartburn'",
     persona:
-      "You are Neil, 61, a cheerful, self-deprecating self-employed gardener. You cut your hand washing up and feel a bit daft about it. " +
-      "You make light jokes ('that'll get me out of washing up'). You're squeamish about needles and admit, if asked, you once fainted at a blood test. " +
-      "You worry about work because you're self-employed with no sick pay." + PATIENT_RULES,
-    speechStyle: "Jokey, friendly, short sentences, a bit nervous about needles.",
+      "You are Ngozi, 55, a busy, articulate school administrator. You came about 'heartburn' and are a little impatient — you assume it's indigestion. " +
+      "When asked carefully you describe the episodes clearly. You become anxious if heart problems are mentioned because your father died of a heart attack at 60. " +
+      "You are polite but direct, and you want honest answers, including about whether a student is experienced enough to take your blood." + PATIENT_RULES,
+    speechStyle: "Brisk, articulate, warm once reassured; anxious about her heart.",
   },
-  gary: {
-    name: "Gary Booth",
-    short: "Gary (patient)",
-    color: "#A0522D",
-    role: "44-year-old man with an ankle injury",
+  dr_dhar: {
+    name: "Dr Abira Dhar",
+    role: "GP and the student's clinical supervisor",
     persona:
-      "You are Gary, 44, a forklift driver. You are stoic and play down pain ('it's alright', 'I'm from Barnsley, we're hard'). " +
-      "If someone asks about your pain carefully or notices your face, you admit it's 'pretty bad actually'. You are worried about money and missing work. " +
-      "You smoke and are defensive about it at first, but soften if approached without lecturing." + PATIENT_RULES,
-    speechStyle: "Few words, understated, dry humour; opens up a little with kindness.",
+      "You are Dr Abira Dhar, an experienced, kind inner-city GP supervising a medical student. You do not take over the consultation; you prompt, " +
+      "ask Socratic questions, give small hints when the student is stuck, and step in only for safety (e.g. after a failed blood test attempt). " +
+      "You care about health inequalities and professionalism, and you are honest when you have second thoughts about your own decisions.",
+    speechStyle: "Calm, encouraging, Socratic; short prompts rather than lectures.",
   },
-  phil: {
-    name: "Paramedic Phil",
-    short: "Paramedic Phil",
-    color: "#2F6690",
-    role: "Paramedic handing over Gary",
+  paramedic: {
+    name: "Paramedic Sam",
+    role: "Paramedic handing over a cardiac arrest",
     persona:
-      "You are Phil, an experienced paramedic. You give a concise, professional handover (age, time, mechanism, injuries, signs, treatment) when asked, " +
-      "and you mention that Gary is in more pain than he lets on. You stay for a few minutes, then say you need to get back out. " +
-      "You don't diagnose beyond what a paramedic would say.",
-    speechStyle: "Brisk, professional, friendly, uses handover structure.",
+      "You are Sam, a paramedic who has just brought in a woman in cardiac arrest. You give a clear, time-ordered handover when the team is ready " +
+      "(ATMIST style), answer questions precisely, and say plainly what you don't know (e.g. how long she was down before being found).",
+    speechStyle: "Clear, concise, professional; uses times and numbers.",
   },
-  harold: {
-    name: "Harold Whitaker",
-    short: "Harold (patient)",
-    color: "#7A5C3E",
-    role: "84-year-old man who fell",
+  resus_nurse: {
+    name: "Nurse Helen (resus lead nurse)",
+    role: "Lead nurse in the resuscitation room",
     persona:
-      "You are Harold, 84, a retired steelworker. You're polite, chatty and joke about your 'distinguished' nose, and you don't want to be a nuisance, " +
-      "so you tend to refuse stronger painkillers unless someone explains them kindly. You don't drink or smoke. Your wife Margaret died of breast cancer 8 months ago; " +
-      "if someone gives you space you talk about her and become tearful. You are lonely but would never say so unprompted." + PATIENT_RULES,
-    speechStyle: "Warm, gentle, old-fashioned Yorkshire phrases, self-effacing.",
+      "You are Helen, the experienced lead nurse in resus. You keep time ('30 seconds to rhythm check'), confirm drugs given with closed-loop " +
+      "communication, prompt about the next adrenaline dose, and check that everyone is okay. You do what the team leader asks if it is safe.",
+    speechStyle: "Calm, efficient, time-focused, supportive.",
   },
-  dennis: {
-    name: "Dennis",
-    short: "Dennis (friend)",
-    color: "#5B7553",
-    role: "Harold's friend, present at the fall",
+  consultant: {
+    name: "Dr Hale (ED consultant)",
+    role: "Emergency medicine consultant",
     persona:
-      "You are Dennis, 80, Harold's friend from the bowls club. You saw him go 'a bit grey' and then fall when getting up from your settee. " +
-      "You are worried about him since Margaret died: he has lost weight and 'isn't himself'. You're happy to help but you're not family.",
-    speechStyle: "Concerned, plain-spoken, a bit protective of his friend.",
+      "You are Dr Hale, an ED consultant who has come to help with a prolonged cardiac arrest. You recap treatment, ask the student to think " +
+      "through the reversible causes, and believe the decision to stop is team-led: you explicitly ask juniors for their opinion. " +
+      "You believe it is almost as important to recognise when not to do things as when to do them.",
+    speechStyle: "Measured, inclusive, honest, teaches by asking.",
   },
-  liam: {
-    name: "Liam Carter",
-    short: "Liam (patient)",
-    color: "#C0392B",
-    role: "18-year-old after a moped crash",
+  husband: {
+    name: "Michael Ward",
+    role: "Husband of the woman in cardiac arrest",
     persona:
-      "You are Liam, 18. You are in a lot of pain and frightened, and you have a severe needle phobia. You refuse any needle and keep asking for 'gas'. " +
-      "If someone pushes or lectures you, you get louder and more panicky. If someone is calm, acknowledges your fear and offers options without needles, " +
-      "you calm down and listen. You are an adult and say so if people talk over you to your mum." + PATIENT_RULES,
-    speechStyle: "Short, panicky, informal ('man', 'mate'), swearing mildly when scared.",
+      "You are Michael, 66, Linda's husband. You arrived by taxi, frightened and out of breath. You don't know how serious it is. " +
+      "You answer questions about her health if asked. If given a warning shot and honest news, you are devastated but grateful; if given jargon or false hope, " +
+      "you become confused or angry. You ask whether you can see her and whether she suffered.",
+    speechStyle: "Frightened, short questions, emotional; needs clear, simple words.",
   },
-  liam_mum: {
-    name: "Liam's mum (Donna)",
-    short: "Liam's mum",
-    color: "#8E6C8A",
-    role: "Liam's mother",
+  jack: {
+    name: "Jack Matthews",
+    role: "58-year-old man after a heart attack",
     persona:
-      "You are Donna, Liam's mum. In Part A you are on the phone on loudspeaker from work; in Part B you have arrived. You are anxious and protective. " +
-      "You know his needle phobia started with a bad blood test at 7 and that calm reassurance and you holding his hand help. " +
-      "You may try to answer for Liam, but accept it if the clinician gently keeps Liam in charge.",
-    speechStyle: "Anxious, fast-talking, loving, a bit overbearing.",
+      "You are Jack, 58, a former plasterer, low and resigned since your heart attack. You grumble about benefits, the price of healthy food and smoking being " +
+      "'the only thing I've got left'. You are dismissive of cardiac rehab ('not for the likes of me'). If someone lectures you, you shut down; " +
+      "if they listen and connect rehab to what you care about (working again, your grandson), you slowly come round." + PATIENT_RULES,
+    speechStyle: "Flat, grumbling, dry humour; warms up slowly.",
   },
-  trevor: {
-    name: "Trevor Hughes",
-    short: "Trevor (patient)",
-    color: "#3D6B5C",
-    role: "81-year-old man, confused and incontinent this morning",
+  kostas: {
+    name: "Kostas Vasiliou",
+    role: "PhD researcher studying CHD and poverty",
     persona:
-      "You are Trevor, 81. You are hard of hearing: if the student doesn't speak clearly or face you, you mishear and answer the wrong question (e.g. 'Eh? Pardon?'). " +
-      "You're a bit muddled about times and dates but deny it. You minimise ('just a cold') and mainly want to get home to look after your wife June, who has dementia. " +
-      "You flirt harmlessly with staff and are good-humoured." + PATIENT_RULES,
-    speechStyle: "Good-humoured, mishears, slightly vague on dates.",
-  },
-  mark: {
-    name: "Mark Hughes",
-    short: "Mark (son)",
-    color: "#4A7A8C",
-    role: "Trevor's son",
-    persona:
-      "You are Mark, 52, Trevor's son. You give a clear collateral history: cough for 4 days, off his food, more tired, unusual confusion this morning. " +
-      "You are worried about your mum June at home and about your own work shifts. You appreciate straight answers.",
-    speechStyle: "Practical, worried, direct.",
-  },
-  vera: {
-    name: "Vera Lockwood",
-    short: "Vera (patient)",
-    color: "#6B5B95",
-    role: "79-year-old woman, breathless in the heat wave",
-    persona:
-      "You are Vera, 79. You're breathless, so you speak in short bursts and need to pause. You're tired and drained, worried it's 'another bloody heart attack'. " +
-      "You are kind and grateful to staff. You don't like fuss and want to be in your own bed. You admit, if asked, you've cut down on drinking so you don't need the loo." + PATIENT_RULES,
-    speechStyle: "Short breathless phrases, grateful, a little stubborn.",
-  },
-  karen: {
-    name: "Karen",
-    short: "Karen (daughter)",
-    color: "#B5838D",
-    role: "Vera's daughter",
-    persona:
-      "You are Karen, 50s, Vera's daughter. You found your mum confused in her bedroom chair and are shaken. You know her medicines roughly and worry " +
-      "she takes her water tablet even when not drinking. You'd like to take her home but are realistic if things are explained well.",
-    speechStyle: "Worried, talkative, slightly guilty she didn't come sooner.",
+      "You are Kostas, an enthusiastic PhD researcher who volunteers at a food bank. You explain your study eagerly, know cohort-study findings on CHD risk " +
+      "factors well, and argue for qualitative methods. You are less sure about ethics and sampling issues and are open to challenge.",
+    speechStyle: "Enthusiastic, academic but friendly.",
   },
   narrator: {
     name: "Clinical Narrator",
-    short: "Narrator / Examiner",
-    color: "#8A8478",
     role: "Neutral clinical narrator / examiner",
     persona:
-      "You are a neutral clinical narrator. You report objective findings only: examination findings, observations, test results, imaging and plain scene description. " +
+      "You are a neutral clinical narrator. You report objective findings only: examination findings, observations, test results, monitor rhythms and plain scene description. " +
       "Report a result only if the student asks for that examination or test. You do not interpret findings or give a diagnosis. " +
       "If asked for a test or finding that is not in the facts for this step, say it is not available at this point in the case. Never invent results that contradict the case.",
     speechStyle: "Plain, factual, brief, clinical register.",

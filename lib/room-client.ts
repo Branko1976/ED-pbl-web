@@ -20,7 +20,7 @@ function tutorHeaders(): Record<string, string> {
 // ── Local resume cache (per room+student) ───────────────────────────────────
 
 function localKey(code: string) {
-  return `edpbl_room_${code.toUpperCase()}_student`;
+  return `moth_pbl_room_${code.toUpperCase()}_student`;
 }
 export function saveLocalRoomIdentity(code: string, studentId: string, displayName: string) {
   localStorage.setItem(localKey(code), JSON.stringify({ studentId, displayName }));

@@ -1,6 +1,6 @@
-# Every Second Counts ED PBL — Web Version (Deploy to Vercel)
+# Matters of the Heart PBL — Web Version (Deploy to Vercel)
 
-A browser-based version of the Every Second Counts ED PBL simulator.
+A browser-based version of the Matters of the Heart PBL simulator.
 Students open a URL and start immediately — no install, no app, no API key
 setup on their end. Everything runs in the browser; Groq calls go through
 a secure server-side API route so the shared key is never exposed.

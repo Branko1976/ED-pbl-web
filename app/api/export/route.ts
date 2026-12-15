@@ -249,7 +249,7 @@ export async function POST(req: NextRequest) {
 
     const buffer = await Packer.toBuffer(doc);
     const uint8 = new Uint8Array(buffer);
-    const filename = `ED_PBL_${(session.displayName || "student").replace(/\s+/g, "_")}_${now.toISOString().slice(0, 10)}.docx`;
+    const filename = `Matters_of_the_Heart_${(session.displayName || "student").replace(/\s+/g, "_")}_${now.toISOString().slice(0, 10)}.docx`;
 
     return new NextResponse(uint8, {
       status: 200,

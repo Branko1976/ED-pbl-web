@@ -1,6 +1,6 @@
 export type CharacterKey =
-  | "neil" | "gary" | "phil" | "harold" | "dennis" | "liam" | "liam_mum"
-  | "trevor" | "mark" | "vera" | "karen" | "narrator";
+  | "ngozi" | "dr_dhar" | "paramedic" | "resus_nurse" | "consultant"
+  | "husband" | "jack" | "kostas" | "narrator";
 export type SenderKey = CharacterKey | "student";
 
 export interface CaseStep {
@@ -98,49 +98,43 @@ export interface RoomStudentProgress {
   scores: Record<string, StepScore>;
 }
 
-// Kept in sync with data/case.js (CHARACTERS[*].short / .color). Duplicated
-// here so client bundles don't import the tutor-only rubric data.
+// Kept in sync with data/case.js (CHARACTERS). Duplicated here so client
+// bundles don't import the tutor-only rubric data.
 export const CHARACTER_LABELS: Record<string, string> = {
-  neil: "Neil (patient)",
-  gary: "Gary (patient)",
-  phil: "Paramedic Phil",
-  harold: "Harold (patient)",
-  dennis: "Dennis (friend)",
-  liam: "Liam (patient)",
-  liam_mum: "Liam's mum",
-  trevor: "Trevor (patient)",
-  mark: "Mark (son)",
-  vera: "Vera (patient)",
-  karen: "Karen (daughter)",
+  ngozi: "Ngozi (patient)",
+  dr_dhar: "Dr Dhar (GP)",
+  paramedic: "Paramedic Sam",
+  resus_nurse: "Resus nurse Helen",
+  consultant: "Dr Hale (consultant)",
+  husband: "Michael (husband)",
+  jack: "Jack (patient)",
+  kostas: "Kostas (researcher)",
   narrator: "Narrator / Examiner",
   student: "You",
 };
 
 export const CHARACTER_COLORS: Record<string, string> = {
-  neil: "#B85C38",
-  gary: "#A0522D",
-  phil: "#2F6690",
-  harold: "#7A5C3E",
-  dennis: "#5B7553",
-  liam: "#C0392B",
-  liam_mum: "#8E6C8A",
-  trevor: "#3D6B5C",
-  mark: "#4A7A8C",
-  vera: "#6B5B95",
-  karen: "#B5838D",
+  ngozi: "#B85C38",
+  dr_dhar: "#3D6B5C",
+  paramedic: "#2F6690",
+  resus_nurse: "#8E6C8A",
+  consultant: "#4A7A8C",
+  husband: "#7A5C3E",
+  jack: "#A0522D",
+  kostas: "#5B7553",
   narrator: "#8A8478",
 };
 
 export const STEPS_ORDER = [
-  "neil_a", "neil_b",
-  "gary_a", "gary_b",
-  "harold_a", "harold_b",
-  "liam_a", "liam_b",
-  "trevor_a", "trevor_b",
-  "vera_a", "vera_b",
+  "ngozi_a", "ngozi_b",
+  "resus_a", "resus_b",
+  "jack_a", "jack_b",
+  "kostas_a", "kostas_b",
 ];
 
-export const VIDEO_URL = "https://www.youtube.com/watch?v=R-ruUjE_s20";
-export function clipUrl(seconds?: number): string {
-  return `${VIDEO_URL}&t=${Math.max(0, Math.floor(seconds || 0))}s`;
+// The source video is shown in class (no public link), so steps show a
+// timestamp for the tutor rather than a link.
+export function formatClipTime(seconds?: number): string {
+  const s = Math.max(0, Math.floor(seconds || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }

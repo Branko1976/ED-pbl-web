@@ -8,7 +8,7 @@ import {
   savePassword, getPassword,
 } from "@/lib/client";
 import type { SessionData, CaseStep, CaseMeta, Language, Message, AiScoreResult, TutorReview } from "@/lib/types";
-import { CHARACTER_LABELS, CHARACTER_COLORS, STEPS_ORDER, clipUrl, VIDEO_URL } from "@/lib/types";
+import { CHARACTER_LABELS, CHARACTER_COLORS, STEPS_ORDER, formatClipTime } from "@/lib/types";
 
 // ── Shared tiny components ────────────────────────────────────────────────────
 
@@ -216,16 +216,13 @@ function StartScreen({ meta, existing, onStart, onResume }: {
       <div className="w-full max-w-lg">
         <div className="text-center mb-10">
           <p className="text-xs uppercase tracking-[0.16em] text-[var(--color-grey-warm)] mb-3">
-            Problem-Based Learning · Emergency Medicine
+            Problem-Based Learning · Cardiovascular Medicine
           </p>
           <h1 className="text-5xl mb-3" style={{ fontFamily: "Georgia, serif" }}>{meta.title}</h1>
           <p className="text-[var(--color-ink-soft)] text-lg">{meta.subtitle}</p>
           <p className="text-sm text-[var(--color-ink-soft)] mt-4">
-            First watch the clip:{" "}
-            <a href={VIDEO_URL} target="_blank" rel="noopener noreferrer" className="underline text-[var(--color-sage)]">
-              Casualty 24-7: Every Second Counts (YouTube, 20 min)
-            </a>
-            . Patient names and details in this simulation are fictionalised.
+            Based on the &ldquo;Matters of the heart&rdquo; case scenario and the cardiac arrest video shown in class.
+            Names of the people in the video have been changed.
           </p>
         </div>
 
@@ -438,7 +435,7 @@ function InterviewScreen({ session, setSession, steps, languages, onRestart }: {
       <div className="max-w-md text-center">
         <h1 className="text-3xl mb-3" style={{ fontFamily: "Georgia, serif" }}>Case complete</h1>
         <p className="text-[var(--color-ink-soft)] mb-6">
-          You&rsquo;ve worked through all six patients on this shift. Download your transcript and
+          You&rsquo;ve worked through every station of Matters of the Heart. Download your transcript and
           AI-suggested scores to submit to your tutor.
         </p>
         <div className="flex flex-col gap-3 items-center">
@@ -510,10 +507,10 @@ function InterviewScreen({ session, setSession, steps, languages, onRestart }: {
           </p>
           <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
             {typeof currentStep.clipStart === "number" && (
-              <a href={clipUrl(currentStep.clipStart)} target="_blank" rel="noopener noreferrer"
-                className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)] hover:underline">
-                ▶ Watch this scene
-              </a>
+              <span className="text-xs px-2.5 py-1.5 rounded-md border border-[var(--color-line)] text-[var(--color-sage)]"
+                title="Matching scene in the cardiac arrest video shown in class">
+                🎬 Video {formatClipTime(currentStep.clipStart)}
+              </span>
             )}
             <Btn onClick={getFeedback} variant="ghost" disabled={gettingFeedback} className="text-xs px-2.5 py-1.5">
               {gettingFeedback ? "Thinking…" : "★ Get my AI feedback"}

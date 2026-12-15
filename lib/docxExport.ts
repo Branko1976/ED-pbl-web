@@ -112,7 +112,7 @@ function rubricTable(rubricItems: { criterion: string; met: boolean | string; no
 
 export function buildExportFilename(session: SessionData): string {
   const now = new Date();
-  return `ED_PBL_${(session.displayName || "student").replace(/\s+/g, "_")}_${now.toISOString().slice(0, 10)}.docx`;
+  return `Matters_of_the_Heart_${(session.displayName || "student").replace(/\s+/g, "_")}_${now.toISOString().slice(0, 10)}.docx`;
 }
 
 export async function buildTranscriptDocxBuffer(session: SessionData): Promise<Uint8Array> {

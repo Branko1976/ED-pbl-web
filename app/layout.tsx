@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Every Second Counts — ED PBL Simulator",
-  description: "A PBL emergency-department simulator with six patients, inspired by a Casualty 24-7 documentary clip",
+  title: "Matters of the Heart — Cardiovascular PBL Simulator",
+  description: "A PBL simulator for Module 2.01: angina, cardiac arrest, heart failure and CHD epidemiology",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
