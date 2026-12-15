@@ -1,6 +1,6 @@
 export type CharacterKey =
   | "ngozi" | "dr_dhar" | "paramedic" | "resus_nurse" | "consultant"
-  | "husband" | "jack" | "kostas" | "narrator";
+  | "husband" | "gary" | "dr_humphrey" | "jack" | "kostas" | "narrator";
 export type SenderKey = CharacterKey | "student";
 
 export interface CaseStep {
@@ -107,6 +107,8 @@ export const CHARACTER_LABELS: Record<string, string> = {
   resus_nurse: "Hannah Ryan (resus nurse)",
   consultant: "Dr Chris Young (consultant)",
   husband: "Michael (husband)",
+  gary: "Gary (cyclist)",
+  dr_humphrey: "Dr Humphrey (ED)",
   jack: "Jack (patient)",
   kostas: "Kostas (researcher)",
   narrator: "Narrator / Examiner",
@@ -120,6 +122,8 @@ export const CHARACTER_COLORS: Record<string, string> = {
   resus_nurse: "#8E6C8A",
   consultant: "#4A7A8C",
   husband: "#7A5C3E",
+  gary: "#C0392B",
+  dr_humphrey: "#2E5E4E",
   jack: "#A0522D",
   kostas: "#5B7553",
   narrator: "#8A8478",
@@ -128,6 +132,7 @@ export const CHARACTER_COLORS: Record<string, string> = {
 export const STEPS_ORDER = [
   "ngozi_a", "ngozi_b",
   "resus_a", "resus_b",
+  "gary_a", "gary_b",
   "jack_a", "jack_b",
   "kostas_a", "kostas_b",
 ];

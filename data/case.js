@@ -7,7 +7,7 @@
 //   - Video "cardiac arrest 4" (documentary footage of a resus team managing an
 //     out-of-hospital cardiac arrest). The people in the video are real, so the
 //     staff use the real names heard in the video (Dr K, Hannah Ryan, Dr Chris Young,
-//     Rich, Rachel, Nick). The patient, her husband and the paramedic are not
+//     Rich, Rachel, Nick; Dr Humphrey and Gary the cyclist). The resus patient, her husband and the paramedic are not
 //     named in the video, so their names are invented.
 //
 // Part B of each station, and the whole resus patient story, extend beyond the
@@ -39,8 +39,8 @@ export const CASE_META = {
   ],
   background:
     "You are a medical student on placement with Dr Abira Dhar, a GP in an inner-city practice, with a shift in the " +
-    "Emergency Department resuscitation room along the way. You will meet patients across the course of coronary heart " +
-    "disease: a woman with new chest pain, a woman brought in in cardiac arrest, a man recovering from a heart attack, " +
+    "Emergency Department along the way. You will meet patients across the course of coronary heart " +
+    "disease: a woman with new chest pain, a woman brought in in cardiac arrest, a cyclist after a crash, a man recovering from a heart attack, " +
     "and a researcher asking why heart disease is more common in poorer areas. The resus staff are named as in the video.",
 };
 
@@ -195,12 +195,84 @@ export const STEPS = [
       "Video ~3:40–9:50: pH < 6.8, lactate 9.5; 'eight reversible causes'; consultant recap (bicarbonate, calcium chloride, adrenaline, insulin/dextrose with 50 ml 50% glucose); 'the only thing I can see that's correctable is the potassium'; 'is everyone happy with that'; team-led decision regardless of seniority; QRS wide and slow (~36); decision to switch off life support. The diarrhoea/vomiting history, K+ value and coroner detail are invented.",
   },
 
-  // ── Station 3: Jack Matthews — after his heart attack ────────────────────
+  // ── Station 3: Gary — the cyclist (from the video) ──────────────────────
+  {
+    key: "gary_a",
+    order: 4,
+    patient: "gary",
+    clipStart: 290,
+    label: "3A · Gary — cyclist with a chin injury",
+    settingNote:
+      "Still in the Emergency Department, and the department is under pressure: staff numbers are depleted and there are no male surgical beds. " +
+      "Dr Humphrey, a keen cyclist himself, picks up his next patient: Gary, who has come in after a bike crash. Dr Humphrey asks you to take the history with him.",
+    availableCharacters: ["gary", "dr_humphrey", "narrator"],
+    revealedFacts: [
+      "Gary, 61, a keen road cyclist ('biking fanatic').",
+      "Today he was riding down a very, very steep hill with a bend at the bottom. Knowing he wasn't going to make the bend, he took a track instead and a sort of metal barrier/gate took his chin out. He stayed on the bike and did not come off.",
+      "He did not hit his head on the ground; helmet on; no loss of consciousness; remembers everything; no neck pain; no headache, vomiting or visual problems.",
+      "Injuries: laceration under the chin with road grit in it; a front tooth chipped and slightly loose; swollen, split lower lip. He also wrecked a wheel: 'that's got a lot of damage — oh, that hurts.'",
+      "Worst previous injury: fractured neck of femur in Italy while doing the Milan–San Remo Gran Fondo; he fell off, was in hospital in Italy and had an operation just before Christmas. He also fractured his hip socket, his sit bone and part of his pelvis.",
+      "He has 'a season ticket to the physio department' and knows all the physios by their first name.",
+      "He jokes that he has been advised to use tricycles, wear hip protectors and take up tiddlywinks.",
+      "Medications: none regularly. No blood thinners. No allergies. Tetanus: not sure when he last had a booster.",
+      "Observations (if asked): HR 78, BP 136/82, RR 14, SpO2 98%, GCS 15.",
+      "Examination (if asked): 3 cm full-thickness chin laceration contaminated with grit, edges clean, no bone visible; no mandible tenderness, normal bite and mouth opening; upper left central incisor chipped and slightly mobile; lower lip laceration not crossing the vermilion border; no cervical spine tenderness; neurological exam normal.",
+    ],
+    tutorObjectives: [
+      "Take a mechanism-of-injury history and screen for head, neck and other injuries.",
+      "Assess a facial laceration and dental injury: contamination, depth, mandible fracture, tetanus status.",
+      "Plan wound care: irrigation, removing grit, suturing under local anaesthetic, dental follow-up.",
+      "Build rapport (the 'banter') while keeping the history structured.",
+    ],
+    rubric: [
+      "Clarified the mechanism and screened for head/neck injury.",
+      "Asked about tetanus, anticoagulants and allergies.",
+      "Examined/asked about the wound, teeth, lip and jaw.",
+      "Explained the plan (clean, stitches, dentist) clearly.",
+    ],
+    tutorOnlyNotes:
+      "Video ~4:45–7:10: Dr Humphrey 'could smell a cyclist'; Gary overshot a bend on a steep hill, a metal barrier took his chin out; stayed on the bike; damaged wheel; previous fractured neck of femur in Italy (Milan–San Remo Gran Fondo), hip socket, sit bone and pelvis fractures; 'season ticket to physio'; advised tricycles, hip protectors, tiddlywinks; needs stitches, dentist for teeth, lip left alone, clean out the grit. Also staff shortages and no male surgical beds. Age, vitals and exam details are invented.",
+  },
+  {
+    key: "gary_b",
+    order: 5,
+    patient: "gary",
+    clipStart: 400,
+    label: "3B · Gary — stitches, and why do his bones keep breaking?",
+    settingNote:
+      "Gary's chin has been cleaned and stitched. Before he goes, Dr Humphrey wonders aloud why a fit 61-year-old has had a hip fracture, " +
+      "a pelvic fracture and now another crash — and asks you to look into it with Gary.",
+    availableCharacters: ["gary", "dr_humphrey", "narrator"],
+    revealedFacts: [
+      "Wound repaired with 5 sutures after irrigation; tetanus booster given; advised to see his dentist within 24–48 hours about the loose tooth; lip left to heal.",
+      "Gary rides 300–400 km a week and has done so for 20 years; very low body fat; little weight-bearing exercise or resistance training.",
+      "Diet: eats 'mostly energy gels and pasta'; little dairy; he has never had a bone density scan.",
+      "Smoking: never. Alcohol: 2–3 pints at weekends. Father had a hip fracture in his 70s.",
+      "He wants to know when he can ride again and whether he should 'just give up cycling'.",
+      "If asked, Dr Humphrey suggests a FRAX assessment and DEXA scan through the GP, vitamin D and calcium check, and adding resistance/impact exercise.",
+      "Department pressure: Dr Humphrey has three more patients waiting and no beds upstairs, so Gary needs to be discharged safely with clear advice.",
+    ],
+    tutorObjectives: [
+      "Give safe discharge advice for a sutured facial wound (wound care, suture removal at ~5 days for the face, signs of infection, head-injury advice).",
+      "Recognise that a low-to-moderate energy hip/pelvic fracture in a man in his 50s–60s should prompt assessment for osteoporosis.",
+      "Know that endurance cycling is non-weight-bearing and may be associated with low bone density; outline FRAX, DEXA and lifestyle measures.",
+      "Communicate under time pressure without losing empathy; respect the patient's goals (keeping cycling).",
+    ],
+    rubric: [
+      "Gave clear wound and head-injury safety-netting advice, including dental follow-up.",
+      "Linked his previous fractures to possible low bone density.",
+      "Suggested appropriate bone-health assessment (FRAX/DEXA, vitamin D, GP follow-up).",
+      "Respected his wish to keep cycling and gave practical advice.",
+    ],
+    tutorOnlyNotes: "Entirely invented extension; the video ends Gary's story with stitches, a dentist referral and cleaning the grit out.",
+  },
+
+  // ── Station 4: Jack Matthews — after his heart attack ────────────────────
   {
     key: "jack_a",
-    order: 4,
+    order: 6,
     patient: "jack",
-    label: "3A · Jack — first visit after his heart attack",
+    label: "4A · Jack — first visit after his heart attack",
     settingNote:
       "Back at the GP practice. Jack Matthews, 58, is on Dr Dhar's list for the first time since he was discharged after a heart attack. " +
       "He looks flat and tired. Dr Dhar asks you to start the consultation.",
@@ -233,9 +305,9 @@ export const STEPS = [
   },
   {
     key: "jack_b",
-    order: 5,
+    order: 7,
     patient: "jack",
-    label: "3B · Jack — checking for heart failure, and cardiac rehab",
+    label: "4B · Jack — checking for heart failure, and cardiac rehab",
     settingNote:
       "Dr Dhar wants to exclude heart failure. She asks you to gain Jack's consent and examine his cardiovascular system, " +
       "showing where to listen for the aortic, pulmonary, tricuspid and mitral valves — and then to try to persuade him to give cardiac rehab a go.",
@@ -260,15 +332,15 @@ export const STEPS = [
       "Encouraged cardiac rehab using his own goals and concerns rather than lecturing.",
     ],
     tutorOnlyNotes:
-      "Source: PDF (examination, auscultation areas, cardiac rehab with psychological component). Exam findings and results are invented; they set up the Starling's law discussion in 4B.",
+      "Source: PDF (examination, auscultation areas, cardiac rehab with psychological component). Exam findings and results are invented; they set up the Starling's law discussion in 5B.",
   },
 
-  // ── Station 4: Kostas Vasiliou and Dr Dhar — research and reflection ─────
+  // ── Station 5: Kostas Vasiliou and Dr Dhar — research and reflection ─────
   {
     key: "kostas_a",
-    order: 6,
+    order: 8,
     patient: "kostas",
-    label: "4A · Kostas — researching heart disease and poverty",
+    label: "5A · Kostas — researching heart disease and poverty",
     settingNote:
       "Kostas Vasiliou, a PhD researcher, is meeting Dr Dhar to ask whether he can recruit patients from the practice for a qualitative study " +
       "on why coronary heart disease is more common in poorer urban areas. Dr Dhar invites you to join and asks you to question him about his study.",
@@ -298,9 +370,9 @@ export const STEPS = [
   },
   {
     key: "kostas_b",
-    order: 7,
+    order: 9,
     patient: "kostas",
-    label: "4B · Debrief with Dr Dhar — Starling's law and study designs",
+    label: "5B · Debrief with Dr Dhar — Starling's law and study designs",
     settingNote:
       "End of the day. Dr Dhar asks you to explain the pathophysiology, investigation and treatment of heart failure using Starling's law — " +
       "Jack's case in mind — and how the evidence for cardiac rehab was produced. She also asks how you felt about the blood test and the resus room.",
@@ -421,6 +493,23 @@ export const CHARACTERS = {
       "You answer questions about her health if asked. If given a warning shot and honest news, you are devastated but grateful; if given jargon or false hope, " +
       "you become confused or angry. You ask whether you can see her and whether she suffered.",
     speechStyle: "Frightened, short questions, emotional; needs clear, simple words.",
+  },
+  gary: {
+    name: "Gary",
+    role: "61-year-old keen cyclist after a crash",
+    persona:
+      "You are Gary, 61, a cycling fanatic who has just crashed: a metal barrier took your chin out on a steep descent, but you stayed on the bike. " +
+      "You love banter and joke about your many injuries ('season ticket to the physio department', advised to use tricycles, hip protectors and take up tiddlywinks). " +
+      "You are more upset about your damaged wheel than your chin. You want to get back on the bike as soon as possible." + PATIENT_RULES,
+    speechStyle: "Cheerful, jokey, self-deprecating, cycling slang.",
+  },
+  dr_humphrey: {
+    name: "Dr Humphrey",
+    role: "Emergency department doctor and keen cyclist",
+    persona:
+      "You are Dr Humphrey, an experienced ED doctor and a keen cyclist who 'could smell a cyclist'. You enjoy the banter with Gary but keep the student focused: " +
+      "you prompt them to screen for other injuries, check tetanus and plan wound care, and you are under time pressure because the department is short-staffed with no beds.",
+    speechStyle: "Friendly, quick, practical, teaches with short prompts.",
   },
   jack: {
     name: "Jack Matthews",
