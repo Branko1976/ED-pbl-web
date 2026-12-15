@@ -1,5 +1,5 @@
 export type CharacterKey =
-  | "ngozi" | "dr_dhar" | "paramedic" | "resus_nurse" | "consultant"
+  | "ngozi" | "dr_dhar" | "paramedic" | "resus_nurse" | "dr_k" | "consultant"
   | "husband" | "gary" | "dr_humphrey" | "jack" | "kostas" | "narrator";
 export type SenderKey = CharacterKey | "student";
 
@@ -105,6 +105,7 @@ export const CHARACTER_LABELS: Record<string, string> = {
   dr_dhar: "Dr Dhar (GP)",
   paramedic: "Paramedic Sam",
   resus_nurse: "Hannah Ryan (resus nurse)",
+  dr_k: "Dr K (team leader)",
   consultant: "Dr Chris Young (consultant)",
   husband: "Michael (husband)",
   gary: "Gary (cyclist)",
@@ -120,6 +121,7 @@ export const CHARACTER_COLORS: Record<string, string> = {
   dr_dhar: "#3D6B5C",
   paramedic: "#2F6690",
   resus_nurse: "#8E6C8A",
+  dr_k: "#1F5F8B",
   consultant: "#4A7A8C",
   husband: "#7A5C3E",
   gary: "#C0392B",
@@ -133,6 +135,7 @@ export const STEPS_ORDER = [
   "ngozi_a", "ngozi_b",
   "resus_a", "resus_b",
   "gary_a", "gary_b",
+  "resus_c",
   "jack_a", "jack_b",
   "kostas_a", "kostas_b",
 ];

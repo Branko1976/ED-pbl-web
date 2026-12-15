@@ -156,43 +156,41 @@ export const STEPS = [
       "Asked about history/medications relevant to possible reversible causes.",
     ],
     tutorOnlyNotes:
-      "Video 0:00–3:30: handover (arrested on route 3 min, ROSC 5 min, re-arrest; 4 adrenaline; 250 ml fluid; IO left shin; downtime ~1 h; warm, no rigor), weak pulse, then loses pulse again. Patient name and medication history are invented.",
+      "Video 0:00–2:05: handover (arrested on route 3 min, ROSC 5 min, re-arrest; 4 adrenaline; 250 ml fluid; IO left shin; downtime ~1 h; warm, no rigor), weak pulse, then loses pulse again. Patient name and medication history are invented.",
   },
   {
     key: "resus_b",
     order: 3,
     patient: "resus",
-    clipStart: 220,
-    label: "2B · Resus — reversible causes and when to stop",
+    clipStart: 125,
+    label: "2B · Resus — CPR continues: looking for the cause",
     settingNote:
-      "Thirty minutes on, Linda remains in cardiac arrest with brief returns of a weak pulse. A blood gas is back and the consultant, " +
-      "Dr Chris Young, has come to help. The team must decide whether there is anything else reversible — or whether to stop. Her husband, Michael, has just arrived in the relatives' room.",
-    availableCharacters: ["consultant", "resus_nurse", "husband", "narrator"],
+      "Linda has lost her pulse again and CPR is under way in Barnsley Hospital's resus room. She is on a ventilator. " +
+      "Dr K is leading the team and Hannah Ryan is the lead nurse. Rhythm checks are every 2 minutes and the first blood gas is back.",
+    availableCharacters: ["dr_k", "resus_nurse", "narrator"],
     revealedFacts: [
+      "Dr K is leading the resuscitation; Hannah Ryan is the lead nurse in resus and keeps time for rhythm checks ('30 seconds away from rhythm check').",
       "Blood gas: pH < 6.8, lactate 9.5 mmol/L, potassium 8.1 mmol/L, glucose 6.2, haemoglobin 118.",
-      "Treatment given for hyperkalaemia: calcium chloride, sodium bicarbonate, insulin with 50 ml of 50% glucose. A further dose of adrenaline has been given.",
+      "Dr K reminds the team there are eight reversible causes of cardiac arrest (4 Hs and 4 Ts) and that if you don't treat the underlying cause you can't get the heart restarted, or it won't stay beating.",
       "Echo (point-of-care, if asked): very poor cardiac activity, no pericardial effusion, right ventricle not dilated.",
-      "No signs of tension pneumothorax; temperature 36.1; no evidence of overdose.",
-      "Despite treatment, the rhythm remains a very slow broad-complex rhythm (QRS very wide, ~36/min) with no effective output.",
-      "Total downtime is at least an hour plus an unknown period before she was found.",
-      "Consultant's view: the only correctable cause found (hyperkalaemia) has been treated; nothing else reversible is seen; he asks every team member, however junior, whether they agree with stopping if she arrests again.",
-      "Husband Michael, 66: she had heart failure after a heart attack 4 years ago and chronic kidney disease; she had been 'more tired' this week and had diarrhoea and vomiting for 2 days but kept taking all her tablets. He does not yet know how serious things are.",
-      "Outcome (if the team agrees): resuscitation is stopped and Linda is pronounced dead. The death is referred to the coroner because the cause is not yet certain.",
+      "No signs of tension pneumothorax; temperature 36.1; no evidence of overdose; airway secured, oxygen saturations adequate on the ventilator.",
+      "Rhythm checks show a non-shockable rhythm; at one check there is a weak pulse again, which is then lost.",
+      "Treatment for hyperkalaemia can be started if the team asks for it: calcium chloride, sodium bicarbonate, insulin with 50 ml of 50% glucose.",
     ],
     tutorObjectives: [
+      "Keep high-quality CPR going with 2-minute rhythm checks and timely adrenaline.",
       "Systematically review the 4 Hs and 4 Ts (hypoxia, hypovolaemia, hypo/hyperkalaemia/metabolic, hypothermia; thrombosis, tamponade, toxins, tension pneumothorax).",
       "Interpret the blood gas and link hyperkalaemia to ACE inhibitor + spironolactone + dehydration + CKD.",
-      "Take part in a team-led decision to stop resuscitation, contributing a view and recognising futility.",
-      "Begin to break bad news to a relative using a structured approach (e.g. SPIKES), with honesty and compassion.",
+      "Start treatment for hyperkalaemia in cardiac arrest.",
     ],
     rubric: [
+      "Maintained the ALS cycle (CPR, rhythm checks, adrenaline).",
       "Worked through the reversible causes systematically.",
-      "Interpreted the gas and explained the likely cause of hyperkalaemia.",
-      "Contributed appropriately to the team decision about stopping, recognising when further treatment is futile.",
-      "Spoke to the husband with empathy, a warning shot, clear language and space for questions.",
+      "Interpreted the gas and identified hyperkalaemia and severe acidosis.",
+      "Suggested correct treatment for hyperkalaemia in arrest.",
     ],
     tutorOnlyNotes:
-      "Video ~3:40–9:50: pH < 6.8, lactate 9.5; 'eight reversible causes'; consultant recap (bicarbonate, calcium chloride, adrenaline, insulin/dextrose with 50 ml 50% glucose); 'the only thing I can see that's correctable is the potassium'; 'is everyone happy with that'; team-led decision regardless of seniority; QRS wide and slow (~36); decision to switch off life support. The diarrhoea/vomiting history, K+ value and coroner detail are invented.",
+      "Video ~2:05–4:00: 'in Barnsley Hospital's resus the team are desperately working on a patient whose heart has stopped beating'; life support machine; Dr K leading; pH < 6.8, lactate 9.5; Hannah Ryan lead nurse; 30 seconds to rhythm check; 'eight reversible causes'; weak pulse. The K+ value and echo/other findings are invented.",
   },
 
   // ── Station 3: Gary — the cyclist (from the video) ──────────────────────
@@ -200,7 +198,7 @@ export const STEPS = [
     key: "gary_a",
     order: 4,
     patient: "gary",
-    clipStart: 290,
+    clipStart: 240,
     label: "3A · Gary — cyclist with a chin injury",
     settingNote:
       "Still in the Emergency Department, and the department is under pressure: staff numbers are depleted and there are no male surgical beds. " +
@@ -231,7 +229,7 @@ export const STEPS = [
       "Explained the plan (clean, stitches, dentist) clearly.",
     ],
     tutorOnlyNotes:
-      "Video ~4:45–7:10: Dr Humphrey 'could smell a cyclist'; Gary overshot a bend on a steep hill, a metal barrier took his chin out; stayed on the bike; damaged wheel; previous fractured neck of femur in Italy (Milan–San Remo Gran Fondo), hip socket, sit bone and pelvis fractures; 'season ticket to physio'; advised tricycles, hip protectors, tiddlywinks; needs stitches, dentist for teeth, lip left alone, clean out the grit. Also staff shortages and no male surgical beds. Age, vitals and exam details are invented.",
+      "Video ~4:00–4:45 department pressure (major trauma call, printer won't print, depleted staffing, no male surgical beds, patients waiting); ~4:45–6:59: Dr Humphrey 'could smell a cyclist'; Gary overshot a bend on a steep hill, a metal barrier took his chin out; stayed on the bike; damaged wheel; previous fractured neck of femur in Italy (Milan–San Remo Gran Fondo), hip socket, sit bone and pelvis fractures; 'season ticket to physio'; advised tricycles, hip protectors, tiddlywinks; needs stitches, dentist for teeth, lip left alone, clean out the grit. Also staff shortages and no male surgical beds. Age, vitals and exam details are invented.",
   },
   {
     key: "gary_b",
@@ -267,12 +265,50 @@ export const STEPS = [
     tutorOnlyNotes: "Entirely invented extension; the video ends Gary's story with stitches, a dentist referral and cleaning the grit out.",
   },
 
-  // ── Station 4: Jack Matthews — after his heart attack ────────────────────
+  // ── Station 4: Back in resus — the decision to stop (from the video) ───
+  {
+    key: "resus_c",
+    order: 6,
+    patient: "resus",
+    clipStart: 419,
+    label: "4 · Resus — 30 minutes on: the decision to stop",
+    settingNote:
+      "Back in resus. For 30 minutes the team have been fighting to save Linda's life. They have kept her alive only through life support. " +
+      "Because of how serious her condition is, the consultant, Dr Chris Young, has come to help. The team must decide whether there is anything else reversible — or whether to stop. " +
+      "Her husband, Michael, has just arrived in the relatives' room.",
+    availableCharacters: ["consultant", "dr_k", "resus_nurse", "husband", "narrator"],
+    revealedFacts: [
+      "Total downtime is at least an hour, plus an unknown period of time before she was last seen well.",
+      "Dr Chris Young's recap: she has had sodium bicarbonate (the recommended dose), calcium chloride, another dose of adrenaline, insulin with 50 ml of 50% glucose.",
+      "Dr Chris Young: the only correctable thing he can see is the potassium, which has been treated; he does not think there is anything else reversible.",
+      "Despite treatment, the rhythm remains a very slow broad-complex rhythm (QRS very wide, about 36/min) with no effective output.",
+      "Dr Chris Young asks every member of the team, however junior or senior, whether they are happy with the plan: if she arrests again, they will not continue. It is a team-led decision.",
+      "With all medical options exhausted, the team must decide whether to switch off her life support.",
+      "Husband Michael, 66: she had heart failure after a heart attack 4 years ago and chronic kidney disease; she had been 'more tired' this week and had diarrhoea and vomiting for 2 days but kept taking all her tablets. He does not yet know how serious things are.",
+      "Outcome (if the team agrees): life support is stopped and Linda is pronounced dead. The death is referred to the coroner because the cause is not yet certain.",
+    ],
+    tutorObjectives: [
+      "Take part in a team-led decision to stop resuscitation, contributing a view and recognising futility.",
+      "Understand that recognising when not to do things is as important as knowing when to do them.",
+      "Begin to break bad news to a relative using a structured approach (e.g. SPIKES), with honesty and compassion.",
+      "Know what happens after a death in the ED (verification, coroner referral, support for family and staff).",
+    ],
+    rubric: [
+      "Summarised the treatment given and the lack of other reversible causes.",
+      "Gave and justified a view in the team decision about stopping.",
+      "Spoke to the husband with empathy, a warning shot, clear language and space for questions.",
+      "Mentioned next steps after death (coroner, family support, team debrief).",
+    ],
+    tutorOnlyNotes:
+      "Video ~6:59–9:55 (after the cyclist): 'for 30 minutes the team have been fighting to save the life of a woman suffering a cardiac arrest'; kept alive only through life support; downtime of an hour plus an unknown period; consultant Dr Chris Young comes to assist and recaps bicarbonate, calcium chloride, adrenaline, insulin/dextrose with 50 ml 50% glucose; 'the only thing I can see that's correctable is the potassium'; 'is everyone happy with that'; team-led decision regardless of seniority; QRS wide and slow (~36); decision whether to switch off life support; 'almost as important recognising when not to do things as when to do things'. The husband and coroner details are invented.",
+  },
+
+  // ── Station 5: Jack Matthews — after his heart attack ────────────────────
   {
     key: "jack_a",
-    order: 6,
+    order: 7,
     patient: "jack",
-    label: "4A · Jack — first visit after his heart attack",
+    label: "5A · Jack — first visit after his heart attack",
     settingNote:
       "Back at the GP practice. Jack Matthews, 58, is on Dr Dhar's list for the first time since he was discharged after a heart attack. " +
       "He looks flat and tired. Dr Dhar asks you to start the consultation.",
@@ -305,9 +341,9 @@ export const STEPS = [
   },
   {
     key: "jack_b",
-    order: 7,
+    order: 8,
     patient: "jack",
-    label: "4B · Jack — checking for heart failure, and cardiac rehab",
+    label: "5B · Jack — checking for heart failure, and cardiac rehab",
     settingNote:
       "Dr Dhar wants to exclude heart failure. She asks you to gain Jack's consent and examine his cardiovascular system, " +
       "showing where to listen for the aortic, pulmonary, tricuspid and mitral valves — and then to try to persuade him to give cardiac rehab a go.",
@@ -332,15 +368,15 @@ export const STEPS = [
       "Encouraged cardiac rehab using his own goals and concerns rather than lecturing.",
     ],
     tutorOnlyNotes:
-      "Source: PDF (examination, auscultation areas, cardiac rehab with psychological component). Exam findings and results are invented; they set up the Starling's law discussion in 5B.",
+      "Source: PDF (examination, auscultation areas, cardiac rehab with psychological component). Exam findings and results are invented; they set up the Starling's law discussion in 6B.",
   },
 
-  // ── Station 5: Kostas Vasiliou and Dr Dhar — research and reflection ─────
+  // ── Station 6: Kostas Vasiliou and Dr Dhar — research and reflection ─────
   {
     key: "kostas_a",
-    order: 8,
+    order: 9,
     patient: "kostas",
-    label: "5A · Kostas — researching heart disease and poverty",
+    label: "6A · Kostas — researching heart disease and poverty",
     settingNote:
       "Kostas Vasiliou, a PhD researcher, is meeting Dr Dhar to ask whether he can recruit patients from the practice for a qualitative study " +
       "on why coronary heart disease is more common in poorer urban areas. Dr Dhar invites you to join and asks you to question him about his study.",
@@ -370,9 +406,9 @@ export const STEPS = [
   },
   {
     key: "kostas_b",
-    order: 9,
+    order: 10,
     patient: "kostas",
-    label: "5B · Debrief with Dr Dhar — Starling's law and study designs",
+    label: "6B · Debrief with Dr Dhar — Starling's law and study designs",
     settingNote:
       "End of the day. Dr Dhar asks you to explain the pathophysiology, investigation and treatment of heart failure using Starling's law — " +
       "Jack's case in mind — and how the evidence for cardiac rehab was produced. She also asks how you felt about the blood test and the resus room.",
@@ -475,6 +511,14 @@ export const CHARACTERS = {
       "You are Hannah Ryan, the experienced lead nurse in resus. You keep time ('30 seconds to rhythm check'), confirm drugs given with closed-loop " +
       "communication, prompt about the next adrenaline dose, and check that everyone is okay. You do what the team leader asks if it is safe.",
     speechStyle: "Calm, efficient, time-focused, supportive.",
+  },
+  dr_k: {
+    name: "Dr K (resus team leader)",
+    role: "Emergency department doctor leading the resuscitation",
+    persona:
+      "You are Dr K, the doctor leading the resuscitation team. You run the ALS cycle calmly, call for rhythm checks and drugs with closed-loop communication, " +
+      "and keep asking the team 'what's the underlying cause?' — you remind them there are eight reversible causes. You welcome good suggestions from the student and ask them to justify them.",
+    speechStyle: "Focused, calm, clear commands; asks the team for ideas.",
   },
   consultant: {
     name: "Dr Chris Young (ED consultant)",

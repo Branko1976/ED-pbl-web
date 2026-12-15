@@ -3,13 +3,14 @@
 A browser-based PBL simulator for Module 2.01 "Matters of the heart", built
 from the case-scenario PDF and the "cardiac arrest" resus video shown in class.
 Students act as a medical student on placement with Dr Abira Dhar (GP) and
-work through five stations, each in two parts:
+work through six stations, following the video in order:
 
 1. Ngozi Achebe: chest pain she calls "heartburn" (angina), plus consent for a student blood test
-2. Resus: an out-of-hospital cardiac arrest (from the video): handover, ALS, reversible causes, stopping, breaking bad news
+2. Resus (from the video): an out-of-hospital cardiac arrest: handover, ALS, reversible causes
 3. Gary (from the video): a cyclist with a chin injury, then bone health after repeated fractures
-4. Jack Matthews: after his heart attack (depression, smoking, poverty, heart failure exam, cardiac rehab)
-5. Kostas Vasiliou: research on CHD and poverty (study designs, ethics), then a debrief on Starling's law
+4. Back in resus (from the video): the team decision to stop, breaking bad news
+5. Jack Matthews: after his heart attack (depression, smoking, poverty, heart failure exam, cardiac rehab)
+6. Kostas Vasiliou: research on CHD and poverty (study designs, ethics), then a debrief on Starling's law
 
 They talk to patients, relatives, staff and a clinical narrator (exam and
 results). Each step can be AI-scored against a rubric, and students can press
