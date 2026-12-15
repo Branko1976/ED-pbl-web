@@ -181,9 +181,9 @@ function PasswordGate({ onPass }: { onPass: () => void }) {
     <div className="h-full flex items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <p className="text-xs uppercase tracking-[0.16em] text-[var(--color-grey-warm)] mb-3 text-center">
-          Problem-Based Learning · Psychiatry
+          Problem-Based Learning · Cardiovascular Medicine
         </p>
-        <h1 className="text-3xl text-center mb-8" style={{ fontFamily: "Georgia, serif" }}>A Difficult Child</h1>
+        <h1 className="text-3xl text-center mb-8" style={{ fontFamily: "Georgia, serif" }}>Matters of the Heart</h1>
         <div className="p-6 rounded-lg border border-[var(--color-line)] bg-[var(--color-paper-card)] space-y-4">
           <label className="block">
             <span className="block text-sm font-medium text-[var(--color-ink-soft)] mb-1.5">Classroom password</span>
@@ -458,8 +458,8 @@ function InterviewScreen({ session, setSession, steps, languages, onRestart }: {
       <aside className="w-56 shrink-0 flex flex-col border-r border-[var(--color-line)] overflow-hidden"
         style={{ background: "var(--color-paper)" }}>
         <div className="px-4 pt-5 pb-3 shrink-0">
-          <p className="text-[10px] uppercase tracking-widest text-[var(--color-grey-warm)] mb-1">PBL · Psychiatry</p>
-          <h1 className="text-lg leading-snug" style={{ fontFamily: "Georgia, serif" }}>A Difficult Child</h1>
+          <p className="text-[10px] uppercase tracking-widest text-[var(--color-grey-warm)] mb-1">PBL · Cardiovascular Medicine</p>
+          <h1 className="text-lg leading-snug" style={{ fontFamily: "Georgia, serif" }}>Matters of the Heart</h1>
         </div>
 
         {/* Step rail */}
