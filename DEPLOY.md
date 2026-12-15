@@ -108,16 +108,9 @@ npm run dev
 - The classroom password protects the Groq quota but is not a security
   mechanism — the app is not designed for sensitive personal data.
 
-## Case video button (optional)
+## Case video
 
-The class video is not stored in this repository. To make the "▶ Watch scene"
-buttons play it, upload the video somewhere (an **unlisted YouTube** link works
-best because it can jump to each scene's time; a Google Drive share link or a
-direct `.mp4` URL also work) and add this environment variable in Vercel, then
-redeploy:
-
-| Name | Value |
-|------|-------|
-| `NEXT_PUBLIC_VIDEO_URL` | e.g. `https://youtu.be/XXXXXXXXXXX` |
-
-Without it, each video step just shows the timestamp of the matching scene.
+The case video is bundled in the app at `public/video/cardiac-arrest-4.mp4`
+(compressed to ~26 MB), and each "▶ Watch scene" button plays it from that
+step's scene. To use a different copy instead (YouTube, Google Drive or another
+`.mp4` URL), set `NEXT_PUBLIC_VIDEO_URL` in Vercel and redeploy.

@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { formatClipTime } from "@/lib/types";
 
-// The class video is NOT stored in this (public) repo. Set NEXT_PUBLIC_VIDEO_URL
-// in Vercel to wherever it is hosted: an (unlisted) YouTube link, a Google Drive
-// share link, or a direct .mp4 URL. Without it, the button just shows the
-// timestamp so the tutor can play the scene in class.
-const VIDEO_URL = process.env.NEXT_PUBLIC_VIDEO_URL || "";
+// The case video is bundled at public/video/cardiac-arrest-4.mp4 (compressed).
+// NEXT_PUBLIC_VIDEO_URL can point somewhere else instead: a YouTube link, a
+// Google Drive share link, or another .mp4 URL.
+const VIDEO_URL = process.env.NEXT_PUBLIC_VIDEO_URL || "/video/cardiac-arrest-4.mp4";
 
 function youTubeId(url: string): string | null {
   const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
