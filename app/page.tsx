@@ -238,6 +238,12 @@ function StartScreen({ meta, existing, onStart, onResume }: {
             Tutor dashboard
           </a>
         </div>
+        <p className="text-center -mt-3 mb-6">
+          <a href="/manual/PBL-app-user-manual.pdf" target="_blank" rel="noopener noreferrer"
+            className="text-sm text-[var(--color-ink-soft)] underline underline-offset-2 hover:text-[var(--color-sage)]">
+            📖 How to use this app (user manual, PDF)
+          </a>
+        </p>
 
         {existing && !confirmRestart && (
           <div className="mb-5 p-5 rounded-lg border border-[var(--color-sage)] bg-[var(--color-paper-card)]">
